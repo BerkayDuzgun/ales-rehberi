@@ -4,8 +4,7 @@ import { KAYNAK, OE } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
 
 const SLUG = "arastirma-gorevlisi-alimi";
-export const metadata = pageMeta("Araştırma görevlisi ve öğretim görevlisi alımı: şartlar, ön ve nihai değerlendirme – Lisansüstü Yolu",
-  "Yönetmeliğe göre Arş. Gör. ve Öğr. Gör. alımı: ALES 70 ve yabancı dil 50 şartı, ilan, ön değerlendirme, giriş sınavı, nihai değerlendirme oranları ve 65 barajı.", `/rehber/${SLUG}/`);
+export const metadata = pageMeta("Araştırma görevlisi alımı nasıl işler? – Lisansüstü Yolu", "Arş. Gör. ve Öğr. Gör. alımı: ALES 70 ve yabancı dil 50 şartı, ilan, ön değerlendirme, giriş sınavı, nihai değerlendirme ve 65 barajı.", `/rehber/${SLUG}/`);
 
 export default function Sayfa() {
   const d = OE.degerlendirme;

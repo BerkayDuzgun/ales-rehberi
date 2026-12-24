@@ -6,8 +6,7 @@ import { aralikYaz, tarihYaz } from "@/lib/bicim";
 import { YAZILAR } from "@/lib/rehber";
 import { KOK, SITE, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Lisansüstü Yolu – ALES 2027 takvimi, geçerlilik süresi ve akademik kadro puanı",
-  "ALES 2027 sınav tarihleri, puanının geçerlilik süresi, araştırma görevlisi ve öğretim görevlisi puanı hesaplama, yüksek lisans ve doktora için asgari ALES puanları: resmî belgelere dayanan rehber.", "/");
+export const metadata = pageMeta("Lisansüstü Yolu – ALES takvimi ve puan rehberi", "ALES 2027 tarihleri, puan geçerlilik süresi, araştırma görevlisi puan hesabı ve yüksek lisans, doktora için asgari ALES; resmî belgelere dayanır.", "/");
 
 const bag = "font-medium text-marka underline decoration-vurgu underline-offset-4";
 

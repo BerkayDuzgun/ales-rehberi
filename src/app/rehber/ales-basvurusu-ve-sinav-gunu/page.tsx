@@ -4,8 +4,7 @@ import { ALES, KAYNAK } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
 
 const SLUG = "ales-basvurusu-ve-sinav-gunu";
-export const metadata = pageMeta("ALES başvurusu nasıl yapılır? Ücret, geç başvuru ve sınav günü kuralları – Lisansüstü Yolu",
-  "ALES başvurusu e-Devlet ya da başvuru merkezinden; ücret ödeme süresi, %50 artırımlı geç başvuru, sınava giriş belgesi, geçerli kimlikler, saat 10.00 kuralı ve salondan çıkış süreleri.", `/rehber/${SLUG}/`);
+export const metadata = pageMeta("ALES başvurusu ve sınav günü – Lisansüstü Yolu", "ALES başvurusu, ücret ödeme süresi, %50 artırımlı geç başvuru, sınava giriş belgesi, geçerli kimlikler, saat 10.00 kuralı ve salon kuralları.", `/rehber/${SLUG}/`);
 
 export default function Sayfa() {
   const s = ALES.sinav;

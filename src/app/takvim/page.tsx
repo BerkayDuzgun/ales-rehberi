@@ -7,8 +7,7 @@ import { ALES, KAYNAK, OTURUM_2026, OTURUM_2027, type Oturum } from "@/lib/ales"
 import { aralikYaz, tarihYaz } from "@/lib/bicim";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ALES 2027 sınav takvimi: başvuru, sınav ve sonuç tarihleri – Lisansüstü Yolu",
-  "2027-ALES/1, ALES/2 ve ALES/3 başvuru, geç başvuru, sınav ve sonuç tarihleri ÖSYM takviminden; 2026 oturumlarının kılavuz tarihleri.", "/takvim/");
+export const metadata = pageMeta("ALES 2027 sınav takvimi – Lisansüstü Yolu", "2027-ALES/1, ALES/2 ve ALES/3 başvuru, geç başvuru, sınav ve sonuç tarihleri ÖSYM takviminden; 2026 oturumlarının kılavuz tarihleri.", "/takvim/");
 
 function Tablo({ baslik, oturumlar, sonuc }: { baslik: string; oturumlar: Record<string, Oturum>; sonuc: boolean }) {
   return (

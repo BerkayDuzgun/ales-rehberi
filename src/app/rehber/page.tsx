@@ -3,8 +3,7 @@ import { Kirinti } from "@/components/Kirinti";
 import { YAZILAR } from "@/lib/rehber";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ALES rehberi: puan hesabı, lisansüstü şartları, akademik kadro alımı – Lisansüstü Yolu",
-  "ALES puanının nasıl hesaplandığı, yüksek lisans ve doktora için ALES şartları, araştırma görevlisi alım süreci ve başvuru: resmî belgelere dayanan yazılar.", "/rehber/");
+export const metadata = pageMeta("ALES rehberi – Lisansüstü Yolu", "ALES puanının hesaplanışı, yüksek lisans ve doktora şartları, araştırma görevlisi alımı ve başvuru: resmî belgelere dayanan yazılar.", "/rehber/");
 
 export default function Sayfa() {
   return (

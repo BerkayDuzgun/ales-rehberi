@@ -4,8 +4,7 @@ import { KAYNAK, LU } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
 
 const SLUG = "lisansustu-ales-sarti";
-export const metadata = pageMeta("Yüksek lisans ve doktora için ALES şartı: kaç puan gerekir? – Lisansüstü Yolu",
-  "ÖSYM kılavuzuna göre yüksek lisans ve doktora için en az 55, lisansla doktora için 80 ALES; tezsiz yüksek lisans, sanatta yeterlik, temel tıp bilimleri ve ALES aranmayan durumlar.", `/rehber/${SLUG}/`);
+export const metadata = pageMeta("Yüksek lisans ve doktora için ALES – Lisansüstü Yolu", "Kılavuza göre yüksek lisans için en az 55, lisansla doktora için 80 ALES; tezsiz yüksek lisans, sanatta yeterlik ve temel tıp bilimleri.", `/rehber/${SLUG}/`);
 
 export default function Sayfa() {
   return (

@@ -6,8 +6,7 @@ import { Kirinti } from "@/components/Kirinti";
 import { KAYNAK, LU, OE } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ALES asgari puanları: yüksek lisans, doktora ve akademik kadro – Lisansüstü Yolu",
-  "Yüksek lisans ve doktora için en az 55, lisansla doktora için 80, araştırma görevlisi ve öğretim görevlisi için 70: ALES asgari puanları kaynaklarıyla tek tabloda.", "/asgari-puanlar/");
+export const metadata = pageMeta("ALES asgari puanları – Lisansüstü Yolu", "Yüksek lisans için 55, lisansla doktora için 80, araştırma görevlisi ve öğretim görevlisi için 70: ALES asgari puanları kaynaklarıyla.", "/asgari-puanlar/");
 
 type Satir = [durum: string, puan: string, tur: string, kaynak: string];
 

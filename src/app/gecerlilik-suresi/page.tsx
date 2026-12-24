@@ -8,8 +8,7 @@ import { tarihYaz } from "@/lib/bicim";
 import { yilEkle } from "@/lib/hesap";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ALES kaç yıl geçerli? Geçerlilik süresi hesapla – Lisansüstü Yolu",
-  "ALES sonuçları açıklandığı tarihten itibaren 5 yıl geçerlidir. Sonuç tarihini gir, puanının hangi güne kadar geçerli olduğunu ve başvuru gününde geçerli olup olmadığını gör.", "/gecerlilik-suresi/");
+export const metadata = pageMeta("ALES kaç yıl geçerli? Süreni hesapla – Lisansüstü Yolu", "ALES sonucu açıklandığı tarihten itibaren 5 yıl geçerlidir. Sonuç tarihini gir; puanının hangi güne kadar geçerli olduğunu gör.", "/gecerlilik-suresi/");
 
 export default function Sayfa() {
   const yil = ALES.sinav.gecerlilikYil;

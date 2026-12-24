@@ -6,8 +6,7 @@ import { sayiYaz } from "@/lib/bicim";
 import { pageMeta } from "@/lib/site";
 
 const SLUG = "ales-puani-nasil-hesaplanir";
-export const metadata = pageMeta("ALES puanı nasıl hesaplanır? Formül ve ağırlıklar – Lisansüstü Yolu",
-  "ALES'te ham puan, standart puan, sayısal-sözel-eşit ağırlık katsayıları ve 100'lük dönüşüm formülü ÖSYM kılavuzundan; netten kesin puan neden hesaplanamaz.", `/rehber/${SLUG}/`);
+export const metadata = pageMeta("ALES puanı nasıl hesaplanır? – Lisansüstü Yolu", "ALES'te ham puan, standart puan, puan türü ağırlıkları ve 100'lük dönüşüm formülü ÖSYM kılavuzundan; netten kesin puan neden çıkmaz.", `/rehber/${SLUG}/`);
 
 export default function Sayfa() {
   const s = ALES.sinav, sp = ALES.puanlama.standartPuan;

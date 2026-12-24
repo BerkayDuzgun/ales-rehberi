@@ -7,8 +7,7 @@ import { Kirinti } from "@/components/Kirinti";
 import { KAYNAK, OE } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Araştırma görevlisi ve öğretim görevlisi puanı hesaplama – Lisansüstü Yolu",
-  "ALES, yabancı dil, lisans notu ve giriş sınavı notunla ön değerlendirme ve nihai değerlendirme puanını yönetmelikteki oranlarla hesapla; asgari şartları gör.", "/kadro-puani/");
+export const metadata = pageMeta("Arş. Gör. ve Öğr. Gör. puanı hesapla – Lisansüstü Yolu", "ALES, yabancı dil, lisans notu ve giriş sınavıyla ön ve nihai değerlendirme puanını yönetmelikteki oranlarla hesapla, asgari şartları gör.", "/kadro-puani/");
 
 const ETIKET: Record<string, string> = { ales: "ALES", dil: "Yabancı dil", lisans: "Lisans notu", giris: "Giriş sınavı", yazili: "Yazılı sınav" };
 
