@@ -2,7 +2,7 @@
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { MENU, REKLAM } from "@/lib/site";
 import { useOnay, yaz } from "@/lib/store";
 import { BrandLogo } from "./BrandLogo";
@@ -24,7 +24,12 @@ const etkin = (yol: string, h: string) => (h === "/" ? yol === "/" : yol.startsW
 
 /** Dergi başlığı: kâğıt zemin, logo ve tema düğmesi; altında çift çizgi ve kayan bölüm menüsü */
 export function UstCubuk() {
-  const yol = usePathname(), koyu = useKoyu();
+  const yol = usePathname(), koyu = useKoyu(), menu = useRef<HTMLElement>(null);
+  // Dar ekranda seçili bölüm sağda kalıyorsa menüyü yalnız yatayda kaydır (sayfa dikeyde oynamaz)
+  useEffect(() => {
+    const n = menu.current, e = n?.querySelector<HTMLElement>("[aria-current=page]");
+    if (n && e && e.offsetLeft + e.offsetWidth > n.scrollLeft + n.clientWidth - 48) n.scrollLeft = e.offsetLeft - 16;
+  }, [yol]);
   return (
     <header className="yazdirma">
       <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 pt-3">
@@ -33,7 +38,7 @@ export function UstCubuk() {
           <Moon size={20} className="ikon-acik" /><Sun size={20} className="ikon-koyu" /></button>
       </div>
       <div className="cift-cizgi mx-auto max-w-5xl px-4">
-        <nav aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none] max-md:pr-12 max-md:[mask-image:linear-gradient(to_right,#000_82%,transparent)]">
+        <nav ref={menu} aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none] max-md:pr-12 max-md:[mask-image:linear-gradient(to_right,#000_82%,transparent)]">
           {MENU.map(([h, a]) => {
             const e = etkin(yol, h);
             return <Link key={h} href={h} aria-current={e ? "page" : undefined}

@@ -16,7 +16,7 @@ export default function Sayfa() {
       <p>ALES&apos;e başvururken sayısal, sözel ya da eşit ağırlık diye bir seçim yapmazsın. Herkes aynı iki teste girer ve herkese üç ayrı puan hesaplanır. Hangisinin işine yarayacağını başvuracağın program ya da kadro belirler.</p>
 
       <h2>Herkese üç puan</h2>
-      <p>Sınavda bir sayısal, bir sözel test vardır ({ALES.sinav.testler.sayisal} + {ALES.sinav.testler.sozel} soru; md. 1.3). Her testin ham puanı standart puana çevrilir; bu iki standart puandan her aday için <strong>sayısal, sözel ve eşit ağırlık</strong> olmak üzere üç ağırlıklı puan hesaplanır (md. 3.9). Sonuç belgende üç ALES puanı da başarı sıralarıyla birlikte yer alır (md. 3.10) ve üçü de sonuç tarihinden itibaren {ALES.sinav.gecerlilikYil} yıl geçerlidir (md. 1.5).</p>
+      <p>Sınavda bir sayısal, bir sözel test vardır ({ALES.sinav.testler.sayisal} + {ALES.sinav.testler.sozel} soru; md. 1.3). Her testin ham puanı standart puana çevrilir; bu iki standart puandan her aday için <strong>sayısal, sözel ve eşit ağırlık</strong> olmak üzere üç ağırlıklı puan hesaplanır (md. 3.9). ÖSYM&apos;nin sonuç sayfasında üç ALES puanın da başarı sıralarıyla birlikte yer alır (md. 3.10) ve üçü de sonuç tarihinden itibaren {ALES.sinav.gecerlilikYil} yıl geçerlidir (md. 1.5).</p>
 
       <h2>Testlerin ağırlıkları</h2>
       <TabloKutusu ad="ALES puan türleri ve test ağırlıkları">
@@ -27,7 +27,7 @@ export default function Sayfa() {
               <td className="rakam py-2 pr-3">{sayiYaz(AGIRLIK[k].sayisal)}</td><td className="rakam py-2">{sayiYaz(AGIRLIK[k].sozel)}</td></tr>))}</tbody>
         </table>
       </TabloKutusu>
-      <p>Tablodan çıkan sonuç: sayısal puanda sayısal testteki bir standart puanlık fark, sözel testteki aynı farktan {sayiYaz(oran)} kat fazla etki eder; sözel puanda bunun tersi geçerlidir. Eşit ağırlıkta iki test aynı ağırlıktadır. Yine de hiçbir puan türü tek testten oluşmaz: sözel puanda bile sayısal testin payı {sayiYaz(AGIRLIK.SOZ.sayisal * 100)}&apos;dur. Ağırlıklı puanın 100&apos;lük ALES puanına nasıl çevrildiği <Link href="/rehber/ales-puani-nasil-hesaplanir/">ALES puanı nasıl hesaplanır?</Link> yazısında.</p>
+      <p>Tablodan çıkan sonuç: sayısal puanda sayısal testteki bir standart puanlık fark, sözel testteki aynı farktan {sayiYaz(oran)} kat fazla etki eder; sözel puanda bunun tersi geçerlidir. Eşit ağırlıkta iki test aynı ağırlıktadır. Yine de hiçbir puan türü tek testten oluşmaz: sözel puanda bile sayısal testin ağırlığı {sayiYaz(AGIRLIK.SOZ.sayisal)} olarak kalır. Ağırlıklı puanın 100&apos;lük ALES puanına nasıl çevrildiği <Link href="/rehber/ales-puani-nasil-hesaplanir/">ALES puanı nasıl hesaplanır?</Link> yazısında.</p>
 
       <h2>Hangi puan türü sana lazım?</h2>
       <ul>

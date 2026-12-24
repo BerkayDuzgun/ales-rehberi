@@ -31,7 +31,9 @@ export function LisansustuHesap({ veri }: { veri: LisansustuVeri }) {
   const sonuc = lisansustuPuan(SATIR.map(({ k }) => ({ puan: temiz(p[k]), agirlik: temiz(w[k]) })));
   const herhangiHata = SATIR.some(({ k }) => hatali(p[k]) || hatali(w[k]));
   const alesW = temiz(w.ales), alesP = temiz(p.ales);
-  const alesAz = alesW !== null && alesW < veri.alesAgirligiEnAz;
+  // Tezsiz yüksek lisansta senato ALES istemeyebilir (md. 1.7); %50 alt sınırı ALES aranan programlarda denetlenir
+  const alesAz = program !== "tezsiz" && alesW !== null && alesW < veri.alesAgirligiEnAz;
+  const lisansP = temiz(p.lisans), lisansKucuk = lisansP !== null && lisansP > 0 && lisansP <= 5;
   const esik = program === "yl" ? veri.yuksekLisans : program === "doktoraLisans" ? veri.lisanslaDoktora : null;
   const kullanilan = SATIR.filter(({ k }) => (temiz(w[k]) ?? 0) > 0);
 
@@ -59,8 +61,9 @@ export function LisansustuHesap({ veri }: { veri: LisansustuVeri }) {
               aria-invalid={hatali(p[k]) || undefined} aria-describedby={`${id}-${k}-a`} onChange={(e) => setPuan({ ...puan, [k]: e.target.value })} />
             <input id={`${id}-${k}-w`} className="alan rakam" inputMode="decimal" autoComplete="off" placeholder="%" value={agirlik[k] ?? ""}
               aria-invalid={hatali(w[k]) || (k === "ales" && alesAz) || undefined} aria-describedby={`${id}-${k}-a`} onChange={(e) => setAgirlik({ ...agirlik, [k]: e.target.value })} />
-            <p id={`${id}-${k}-a`} className={`col-span-2 text-sm ${hatali(p[k]) || hatali(w[k]) || (k === "ales" && alesAz) ? "font-semibold text-uyari" : "text-soluk"}`}>
+            <p id={`${id}-${k}-a`} className={`col-span-2 text-sm ${hatali(p[k]) || hatali(w[k]) || (k === "ales" && alesAz) || (k === "lisans" && lisansKucuk) ? "font-semibold text-uyari" : "text-soluk"}`}>
               {hatali(p[k]) || hatali(w[k]) ? "Puan ve oran 0 ile 100 arasında bir sayı olmalı."
+                : k === "lisans" && lisansKucuk ? "Bu 4'lük ya da 5'lik not gibi görünüyor; ilan 100'lük not istiyorsa çevrilmiş notu yaz."
                 : k === "ales" && alesAz ? `ALES'in oranı %${veri.alesAgirligiEnAz}'den az olamaz (kılavuz md. 1.7); ilandaki oranı kontrol et.` : acik}
             </p>
           </div>
@@ -69,10 +72,11 @@ export function LisansustuHesap({ veri }: { veri: LisansustuVeri }) {
 
       <div aria-live="polite" className="mt-6 border-t border-cizgi pt-4">
         <p className="ust">Başvuru puanı</p>
-        <p className="mt-1 font-serif text-4xl font-semibold"><span className="rakam">{sonuc.puan === null ? "—" : sayiYaz(sonuc.puan)}</span></p>
+        <p className="mt-1 font-serif text-4xl font-semibold"><span className="rakam">{sonuc.puan === null || alesAz ? "—" : sayiYaz(sonuc.puan)}</span></p>
         {kullanilan.length > 0 && <p className="mt-1 text-sm">{kullanilan.map(({ k, ad }) => `%${sayiYaz(temiz(w[k])!)} ${k === "ales" ? "ALES" : ad.replace(/ \(.*\)$/, "").toLocaleLowerCase("tr")}`).join(" + ")}</p>}
         <p className="mt-1 text-sm text-soluk">
           {herhangiHata ? "Hatalı alanları düzeltince hesaplanır."
+            : alesAz ? `ALES'in oranı en az %${veri.alesAgirligiEnAz} olmalı (kılavuz md. 1.7); ilandaki oranı düzeltince hesaplanır.`
             : sonuc.toplamAgirlik !== 100 ? `Oranların toplamı şu an %${sayiYaz(sonuc.toplamAgirlik)}; 100 olunca hesaplanır.`
             : sonuc.puan === null ? "Oranını yazdığın her satırın puanını da gir."
             : "Sıralamayı ve kesin sonucu üniversite ilandaki yönteme göre belirler."}

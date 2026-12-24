@@ -12,7 +12,7 @@ export function NetHesap({ soru }: { soru: { sayisal: number; sozel: number } })
   const id = useId();
   const testler = [["sayisal", "Sayısal test", soru.sayisal], ["sozel", "Sözel test", soru.sozel]] as const;
   return (
-    <div className="kagit not-prose my-6 p-4 sm:p-5">
+    <div id="net-hesapla" className="kagit not-prose my-6 scroll-mt-4 p-4 sm:p-5">
       <p className="mb-3 font-serif text-lg font-semibold">Net hesapla</p>
       <div className="grid gap-5 sm:grid-cols-2">
         {testler.map(([k, ad, n]) => {
