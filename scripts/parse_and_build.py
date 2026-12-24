@@ -207,13 +207,34 @@ def yonetmelik() -> dict:
 
 
 def takvim() -> dict:
-    """data/takvim2027.json: ÖSYM takvim sayfasından elle kaydedilen, iki okumada aynı çıkan alanlar"""
-    t = json.loads((KOK / "data" / "takvim2027.json").read_text(encoding="utf-8"))
-    for ad, o in t["oturumlar"].items():
-        for alan in ("sinavTarihi", "sonucTarihi"):
-            if not re.fullmatch(r"2027-\d\d-\d\d", o[alan] or ""):
-                dur(f"takvim {ad} {alan}")
-    return {k: v for k, v in t.items() if not k.startswith("_")}
+    """ÖSYM sınav takvimi sayfası (koordinatör 24.12.2026'da tek istekle kaydetti). Her 2027-ALES oturumu sayfada iki ayrı
+    tabloda geçer: (A) etiket, -, başvuru, başvuru, geç, geç, sınav, -, sonuç; (B) etiket, sınav, başvuru, başvuru, geç, geç, sonuç.
+    İkisi de tam bir kez bulunmalı ve aynı olmalı."""
+    p = HAM / "osym_sinav_takvimi_20261224.htm"
+    s = p.read_text(encoding="utf-8")
+    s = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", s)
+    hucre = [sade(html.unescape(x)) for x in re.sub(r"<[^>]+>", "\n", s).splitlines()]
+    hucre = [x for x in hucre if x]
+    T = r"\d\d\.\d\d\.\d{4}"
+    iso = lambda x: f"{x[6:10]}-{x[3:5]}-{x[0:2]}"  # noqa: E731
+    oturumlar = {}
+    for no in (1, 2, 3):
+        etiket = f"2027-ALES/{no}"
+        a_, b_ = [], []
+        for i, h in enumerate(hucre):
+            if h != etiket:
+                continue
+            x = hucre[i + 1:i + 9]
+            if len(x) == 8 and x[0] == "-" and x[6] == "-" and all(re.fullmatch(T, x[k]) for k in (1, 2, 5, 7)) and all(re.fullmatch(T + r" \d\d:\d\d", x[k]) for k in (3, 4)):
+                a_.append((x[5], x[1], x[2], x[3][:10], x[7]))
+            y = hucre[i + 1:i + 7]
+            if len(y) == 6 and all(re.fullmatch(T, y[k]) for k in (0, 1, 2, 5)) and all(re.fullmatch(T + r" \d\d:\d\d", y[k]) for k in (3, 4)):
+                b_.append((y[0], y[1], y[2], y[3][:10], y[5]))
+        if len(a_) != 1 or len(b_) != 1 or a_[0] != b_[0]:
+            dur(f"takvim {etiket}: tablo A {a_}, tablo B {b_}")
+        sinav, b0, b1, gec, sonuc = a_[0]
+        oturumlar[f"ALES/{no}"] = {"sinavTarihi": iso(sinav), "sonucTarihi": iso(sonuc), "basvuru": {"baslangic": iso(b0), "bitis": iso(b1)}, "gecBasvuruGunu": iso(gec)}
+    return {"kaynak": "https://www.osym.gov.tr/Sayfa/SinavTakvimi", "dosya": p.name, "sha256": sha(p), "okundu": "2026-12-24", "oturumlar": oturumlar}
 
 
 def main() -> None:

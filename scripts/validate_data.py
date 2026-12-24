@@ -30,7 +30,7 @@ def gun(s: str) -> date:
 
 
 # 1. Ham dosyalar: özetler dosyalarla aynı
-for k in V["kaynaklar"] + V["ogretimElemani"]["belgeler"]:
+for k in V["kaynaklar"] + V["ogretimElemani"]["belgeler"] + [V["takvim2027"]]:
     p = KOK / "data" / "raw" / k["dosya"]
     ok(p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == k["sha256"], f"özet tutmuyor: {k['dosya']}")
 
@@ -64,6 +64,7 @@ onceki = date(2026, 12, 31)
 for ad, o in t.items():
     ok(onceki < gun(o["sinavTarihi"]) < gun(o["sonucTarihi"]), f"2027 {ad} tarih sırası")
     ok(gun(o["sinavTarihi"]).weekday() == 6, f"2027 {ad} sınav pazar günü değil")
+    ok(o["basvuru"] is not None, f"2027 {ad} başvuru")
     if o["basvuru"]:
         ok(gun(o["basvuru"]["baslangic"]) <= gun(o["basvuru"]["bitis"]) < gun(o["gecBasvuruGunu"]) < gun(o["sinavTarihi"]), f"2027 {ad} başvuru sırası")
     onceki = gun(o["sinavTarihi"])

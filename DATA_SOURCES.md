@@ -19,15 +19,16 @@ Okunma tarihi: 24.12.2026. Özetler `scripts/validate_data.py` her çalıştığ
 - **Lisansüstü Eğitim ve Öğretim Yönetmeliği, konsolide metin** (`lisansustu_yonetmelik_konsolide.pdf`, https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.21510.pdf).
   Kullanıcıdan istendi. Gelene kadar yönetmeliğin md. 5, 16 ve 25 eşikleri yönetmelikten **okunmadı**.
   Aynı eşikler ÖSYM kılavuzunun 1.7 maddesinde de yazıyor; `lisansustuKilavuz` bunları kılavuzdan okur ve
-  `yonetmelikKarsilastirmasi: "bekliyor"` taşır. Yönetmelikle karşılaştırılmadan sitede yayımlanmaz.
+  `yonetmelikKarsilastirmasi: "bekliyor"` taşır. Sitede "ÖSYM 2026-ALES kılavuzu md. 1.7'ye göre" kaynağıyla ve
+  "Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak" notuyla yayımlanır (koordinatör kararı, 24.12.2026).
 - Öğretim elemanı yönetmeliğinin **konsolide metni bulunamadı**. Asıl metin + 2019 + 2026 değişiklikleri okundu.
   Asıl metinde md. 15 tek fıkralı, 2026 değişikliği (3) fıkrasını ekliyor: arada (2)'yi ekleyen bir değişiklik olmalı, elde değil.
   Başka değişiklik olup olmadığı **doğrulanamadı** (`ogretimElemani.eksikDegisiklik`).
 
-### Elle kaydedilen: 2027 sınav takvimi (`data/takvim2027.json`)
-Kaynak https://www.osym.gov.tr/Sayfa/SinavTakvimi, 24.12.2026. Sayfa dosya olarak saklanmadı.
-Bir alan yalnızca iki ayrı okumada aynı çıktıysa yazılır (sınav ve sonuç tarihleri). 2027-ALES/1 başvuru ve geç başvuru
-tarihleri sayfa metninden birebir okundu (tek okuma, dosyada işaretli). ALES/2 ve ALES/3 başvuru tarihleri tek kaynaklı olduğu için `null`.
+### 2027 sınav takvimi
+`osym_sinav_takvimi_20261224.htm`: https://www.osym.gov.tr/Sayfa/SinavTakvimi sayfası, koordinatör 24.12.2026'da tek istekle kaydetti
+(adı koordinatör kopyasında `.html`; git satır sonu kuralı `*.htm` için kapalı olduğundan `.htm` uzantısıyla saklanır, içerik aynı; SHA-256 `451323b7817a376acd8478464bca4a927543cce9ab1db1a188d937282e8e78db`). Her 2027-ALES oturumu sayfada iki ayrı tabloda geçer;
+ayrıştırıcı ikisini de okur ve birebir aynı olmasını şart koşar.
 
 ## Bilerek bulunmayanlar
 - **Oturum istatistikleri** (ham puan ortalaması, standart sapma, ağırlıklı puanların en büyüğü, dağılım): ÖSYM 2017'den beri yayımlamıyor.

@@ -231,6 +231,8 @@
  },
  "takvim2027": {
   "kaynak": "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+  "dosya": "osym_sinav_takvimi_20261224.htm",
+  "sha256": "451323b7817a376acd8478464bca4a927543cce9ab1db1a188d937282e8e78db",
   "okundu": "2026-12-24",
   "oturumlar": {
    "ALES/1": {
@@ -240,20 +242,25 @@
      "baslangic": "2027-02-24",
      "bitis": "2027-03-04"
     },
-    "gecBasvuruGunu": "2027-03-17",
-    "basvuruDogrulama": "tek okuma (sayfa metni, birebir)"
+    "gecBasvuruGunu": "2027-03-17"
    },
    "ALES/2": {
     "sinavTarihi": "2027-07-11",
     "sonucTarihi": "2027-07-30",
-    "basvuru": null,
-    "gecBasvuruGunu": null
+    "basvuru": {
+     "baslangic": "2027-05-25",
+     "bitis": "2027-06-02"
+    },
+    "gecBasvuruGunu": "2027-06-09"
    },
    "ALES/3": {
     "sinavTarihi": "2027-11-28",
     "sonucTarihi": "2027-12-17",
-    "basvuru": null,
-    "gecBasvuruGunu": null
+    "basvuru": {
+     "baslangic": "2027-10-12",
+     "bitis": "2027-10-20"
+    },
+    "gecBasvuruGunu": "2027-10-27"
    }
   }
  }
