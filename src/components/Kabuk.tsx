@@ -1,0 +1,66 @@
+"use client";
+import { Moon, Sun } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+import { MENU, REKLAM } from "@/lib/site";
+import { useOnay, yaz } from "@/lib/store";
+import { BrandLogo } from "./BrandLogo";
+
+const abonesiz = () => () => {};
+const useHazir = () => useSyncExternalStore(abonesiz, () => true, () => false);
+function temaDegistir() {
+  const yeni = document.documentElement.dataset.tema === "koyu" ? "acik" : "koyu";
+  document.documentElement.dataset.tema = yeni;
+  yaz("tema", yeni);
+}
+function temaAbone(f: () => void) {
+  const g = new MutationObserver(f);
+  g.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+  return () => g.disconnect();
+}
+const useKoyu = () => useSyncExternalStore(temaAbone, () => document.documentElement.dataset.tema === "koyu", () => null);
+const etkin = (yol: string, h: string) => (h === "/" ? yol === "/" : yol.startsWith(h));
+
+/** Dergi başlığı: kâğıt zemin, logo ve tema düğmesi; altında çift çizgi ve kayan bölüm menüsü */
+export function UstCubuk() {
+  const yol = usePathname(), koyu = useKoyu();
+  return (
+    <header className="yazdirma">
+      <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 pt-3">
+        <Link href="/" className="mr-auto flex min-h-12 items-center" aria-label="Lisansüstü Yolu ALES ana sayfa"><BrandLogo dekoratif /></Link>
+        <button className="btn px-0 text-soluk hover:text-metin" onClick={temaDegistir} aria-label="Açık veya koyu görünüme geç" aria-pressed={koyu ?? undefined}>
+          <Moon size={20} className="ikon-acik" /><Sun size={20} className="ikon-koyu" /></button>
+      </div>
+      <div className="cift-cizgi mx-auto max-w-5xl px-4">
+        <nav aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+          {MENU.map(([h, a]) => {
+            const e = etkin(yol, h);
+            return <Link key={h} href={h} aria-current={e ? "page" : undefined}
+              className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-2 text-sm font-semibold ${e ? "border-vurgu text-metin" : "border-transparent text-soluk hover:text-metin"}`}>{a}</Link>;
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function CerezBandi() {
+  // Bant HTML'in içinde gelir; daha önce yanıtlayanlarda baştan gizlidir (yerleşim betiği <html data-onay> yazar)
+  const onay = useOnay(), hazir = useHazir();
+  if (hazir && onay !== "bekliyor") return null;
+  return (
+    <div role="region" aria-label="Çerez bilgilendirmesi" data-cerez-bandi
+      className={`yazdirma fixed inset-x-2 bottom-[calc(.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-2xl rounded-kose border border-metin bg-kart px-3 py-1.5 md:bottom-4 ${REKLAM ? "" : "flex flex-wrap items-center gap-x-3"}`}>
+      <p className="min-w-0 flex-1 basis-48 text-sm leading-snug">{REKLAM ? "Ayarların bu cihazda saklanır. Reklam çerezleri yalnızca onayınla çalışır." : "Ayarların bu cihazda kalır; takip çerezi yok."}{" "}
+        <Link className="inline-flex min-h-11 items-center underline" href="/cerez-politikasi/">Ayrıntılar</Link></p>
+      <div className={REKLAM ? "mt-1 mb-1.5 flex gap-2" : "shrink-0"}>{REKLAM
+        ? <><button className="btn-sade flex-1" onClick={() => yaz("cerez", "gerekli")}>Reddet</button><button className="btn-sade flex-1" onClick={() => yaz("cerez", "kabul")}>Kabul et</button></>
+        : <button className="btn-sade" onClick={() => yaz("cerez", "gerekli")}>Anladım</button>}</div>
+    </div>
+  );
+}
+
+export function OnayiSifirla() {
+  return <button className="btn-sade" onClick={() => { yaz("cerez", "bekliyor"); location.reload(); }}>Çerez tercihimi yeniden sor</button>;
+}
