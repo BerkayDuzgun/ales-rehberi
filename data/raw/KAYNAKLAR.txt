@@ -1,0 +1,7 @@
+ales2026_1_basvuru_kilavuzu.pdf <- https://dokuman.osym.gov.tr/pdfdokuman/2026/ALES-1/kilavuz_b25032026.pdf
+ales2026_2_basvuru_kilavuzu.pdf <- https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-s8si6u-30101118.pdf
+ales2026_3_basvuru_kilavuzu.pdf <- https://dokuman.osym.gov.tr/web/2026/10/basvuru-kilavuzu-pijez5-06105839.pdf
+lisansustu_yonetmelik_konsolide.pdf <- https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.21510.pdf
+ogretim_elemani_yonetmelik_2018.htm <- https://resmigazete.gov.tr/eskiler/2018/11/20181109-3.htm
+ogretim_elemani_degisiklik_2019.htm <- https://resmigazete.gov.tr/eskiler/2019/10/20191003-2.htm
+ogretim_elemani_degisiklik_2026.htm <- https://resmigazete.gov.tr/eskiler/2026/03/20260306-4.htm

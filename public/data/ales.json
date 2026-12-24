@@ -1,0 +1,260 @@
+{
+ "surum": 1,
+ "kaynaklar": [
+  {
+   "ad": "2026-ALES/1 Başvuru Kılavuzu",
+   "dosya": "ales2026_1_basvuru_kilavuzu.pdf",
+   "sha256": "8b2f2d35ee2af31f407f0df742821aa960abd9ecde77865d5d613574956b51cb"
+  },
+  {
+   "ad": "2026-ALES/2 Başvuru Kılavuzu",
+   "dosya": "ales2026_2_basvuru_kilavuzu.pdf",
+   "sha256": "f85efcd5c5458ff6be185df6d34a0df7d248d1c168f1fd7dd66327ae251b7a7d"
+  },
+  {
+   "ad": "2026-ALES/3 Başvuru Kılavuzu",
+   "dosya": "ales2026_3_basvuru_kilavuzu.pdf",
+   "sha256": "d23dee610ca07ed93e0c584bb33bf20aee1f802d7ed8e876ace1f7e0872c3bc1"
+  }
+ ],
+ "sinav": {
+  "baslangicSaati": "10:15",
+  "sureDakika": 150,
+  "ucretTL": 1200,
+  "gecBasvuruArtisYuzde": 50,
+  "testler": {
+   "sayisal": 50,
+   "sozel": 50
+  },
+  "gecerlilikYil": 5,
+  "basariPuaniKadro": 70
+ },
+ "puanlama": {
+  "hamPuan": "Doğru sayısı − yanlış sayısı ÷ 4 (her test ayrı)",
+  "standartPuan": {
+   "ortalama": 50,
+   "standartSapma": 10
+  },
+  "agirliklar": {
+   "SAY": {
+    "sayisal": 0.75,
+    "sozel": 0.25
+   },
+   "SOZ": {
+    "sayisal": 0.25,
+    "sozel": 0.75
+   },
+   "EA": {
+    "sayisal": 0.5,
+    "sozel": 0.5
+   }
+  },
+  "donusum": "ALES = 70 + 30·[2(AP − X) − S] / [2(B − X) − S]",
+  "degiskenler": {
+   "AP": "Adayın ağırlıklı puanı",
+   "X": "Ağırlıklı puanların ortalaması",
+   "S": "Ağırlıklı puanların standart sapması",
+   "B": "Ağırlıklı puanların en büyüğü"
+  },
+  "yayimlanmayan": "Oturumların ham puan ortalaması, standart sapması ve ağırlıklı puanların en büyüğü yayımlanmıyor; bu yüzden netten ALES puanı hesaplanamaz."
+ },
+ "oturumlar2026": {
+  "ALES/1": {
+   "sinavTarihi": "2026-05-10",
+   "basvuru": {
+    "baslangic": "2026-03-25",
+    "bitis": "2026-04-02"
+   },
+   "ucretSonGun": "2026-04-03",
+   "gecBasvuruGunu": "2026-04-09",
+   "kaynak": "ales2026_1_basvuru_kilavuzu.pdf",
+   "sonucTarihi": null
+  },
+  "ALES/2": {
+   "sinavTarihi": "2026-08-02",
+   "basvuru": {
+    "baslangic": "2026-06-10",
+    "bitis": "2026-06-18"
+   },
+   "ucretSonGun": "2026-06-19",
+   "gecBasvuruGunu": "2026-06-25",
+   "kaynak": "ales2026_2_basvuru_kilavuzu.pdf",
+   "sonucTarihi": null
+  },
+  "ALES/3": {
+   "sinavTarihi": "2026-11-29",
+   "basvuru": {
+    "baslangic": "2026-10-07",
+    "bitis": "2026-10-15"
+   },
+   "ucretSonGun": "2026-10-16",
+   "gecBasvuruGunu": "2026-10-21",
+   "kaynak": "ales2026_3_basvuru_kilavuzu.pdf",
+   "sonucTarihi": null
+  }
+ },
+ "kilavuzFarklari": [
+  {
+   "oturum": "ALES/2",
+   "alan": "sinavTarihi",
+   "kilavuz": "ales2026_1_basvuru_kilavuzu.pdf",
+   "deger": "2026-07-26",
+   "esas": "2026-08-02"
+  }
+ ],
+ "lisansustuKilavuz": {
+  "kaynak": "2026-ALES Başvuru Kılavuzu md. 1.7",
+  "yonetmelikKarsilastirmasi": "bekliyor",
+  "yuksekLisansVeDoktora": 55,
+  "lisanslaDoktora": 80,
+  "alesAgirligiEnAzYuzde": 50,
+  "uzmanlikMezunuSenatoAraligi": [
+   55,
+   75
+  ],
+  "sanattaYeterlikSozel": {
+   "yuksekLisansla": 55,
+   "lisansla": 80
+  },
+  "temelTipDoktora": {
+   "tusTemelTip": 50,
+   "alesSayisal": 55
+  }
+ },
+ "ogretimElemani": {
+  "belgeler": [
+   {
+    "ad": "Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+    "resmiGazete": {
+     "tarih": "2018-11-09",
+     "sayi": 30590
+    },
+    "dosya": "ogretim_elemani_yonetmelik_2018.htm",
+    "sha256": "a64fbb16714f495e764912d68eda811a84dc111e8b14312533d11b3101c2e434"
+   },
+   {
+    "ad": "Değişiklik (md. 7)",
+    "resmiGazete": {
+     "tarih": "2019-10-03",
+     "sayi": 30907
+    },
+    "dosya": "ogretim_elemani_degisiklik_2019.htm",
+    "sha256": "9e54415b1519440eab5cd52ff443c5f9e628f7a45a283ce6c200aba49eb047a5"
+   },
+   {
+    "ad": "Değişiklik (md. 15/3)",
+    "resmiGazete": {
+     "tarih": "2026-03-06",
+     "sayi": 33188
+    },
+    "dosya": "ogretim_elemani_degisiklik_2026.htm",
+    "sha256": "d5fe1aa65665027e5ed5059bef56de82b2155e88ad7020755d98f6aefe10cfdf"
+   }
+  ],
+  "konsolide": false,
+  "eksikDegisiklik": "Asıl metinde md. 15 yalnızca (1) fıkrasından oluşuyor; 2026 değişikliği (3) fıkrasını ekliyor. Arada (2) fıkrasını ekleyen bir değişiklik olmalı; bu metin elde değil, başka değişiklik olup olmadığı doğrulanamadı.",
+  "md5": {
+   "basariPuani": 70,
+   "gecerlilikYil": 5
+  },
+  "md6": {
+   "alesEnAz": 70,
+   "yabanciDilEnAz": 50,
+   "yabanciDilDilKadrolari": 80,
+   "muafiyetteAlesKabul": 70
+  },
+  "md7": {
+   "yasSiniri": null,
+   "yasSiniriNotu": "Araştırma görevlisi için 35 yaş sınırı (md. 7/1 birinci cümle) 3.10.2019 değişikliğiyle yürürlükten kaldırıldı."
+  },
+  "degerlendirme": {
+   "dil": {
+    "ad": "Yabancı dil kadroları (md. 6/4 kapsamı, MYO'dakiler dahil)",
+    "on": {
+     "ales": 40,
+     "dil": 60
+    },
+    "nihai": {
+     "ales": 30,
+     "lisans": 10,
+     "dil": 30,
+     "giris": 30
+    }
+   },
+   "diger": {
+    "ad": "Diğer araştırma görevlisi ve öğretim görevlisi kadroları",
+    "on": {
+     "ales": 60,
+     "dil": 40
+    },
+    "nihai": {
+     "ales": 30,
+     "lisans": 30,
+     "dil": 10,
+     "giris": 30
+    }
+   },
+   "myo": {
+    "ad": "Meslek yüksekokulları",
+    "on": {
+     "ales": 70,
+     "lisans": 30
+    },
+    "nihai": {
+     "ales": 35,
+     "lisans": 30,
+     "giris": 35
+    }
+   },
+   "oncelikliDoktora": {
+    "ad": "Öncelikli alan doktora öğrencisi seçimi (md. 15/3, 2026)",
+    "on": {
+     "ales": 40,
+     "dil": 30,
+     "lisans": 30
+    },
+    "onKat": 4,
+    "nihai": {
+     "ales": 25,
+     "lisans": 25,
+     "dil": 20,
+     "yazili": 30
+    },
+    "yaziliBaraj": 70,
+    "nihaiBaraj": 70
+   }
+  },
+  "onDegerlendirmeKat": 10,
+  "sozluBaraj": 60,
+  "nihaiBaraj": 65,
+  "oncelikliAlanSozluBaraj": 70
+ },
+ "takvim2027": {
+  "kaynak": "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+  "okundu": "2026-12-24",
+  "oturumlar": {
+   "ALES/1": {
+    "sinavTarihi": "2027-04-18",
+    "sonucTarihi": "2027-05-07",
+    "basvuru": {
+     "baslangic": "2027-02-24",
+     "bitis": "2027-03-04"
+    },
+    "gecBasvuruGunu": "2027-03-17",
+    "basvuruDogrulama": "tek okuma (sayfa metni, birebir)"
+   },
+   "ALES/2": {
+    "sinavTarihi": "2027-07-11",
+    "sonucTarihi": "2027-07-30",
+    "basvuru": null,
+    "gecBasvuruGunu": null
+   },
+   "ALES/3": {
+    "sinavTarihi": "2027-11-28",
+    "sonucTarihi": "2027-12-17",
+    "basvuru": null,
+    "gecBasvuruGunu": null
+   }
+  }
+ }
+}

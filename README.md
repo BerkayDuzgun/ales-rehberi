@@ -5,7 +5,7 @@ lisansustuyolu.com: ALES'e girecek ve lisansüstü başvurusu yapacak adaylar i�
 
 ## Durum
 - **Faz 0 (bitti):** iskelet, kimlik, yasal sayfalar, manifest ve simgeler, reklam yerleri.
-- **Faz 1 (bekliyor):** resmî belgeler `data/raw/` içine konunca ayrıştırma ve iki bağımsız okuyucuyla doğrulama.
+- **Faz 1 (veri):** kılavuzlar ve öğretim elemanı yönetmeliği okundu → `public/data/ales.json`; doğrulama ve bağımsız ikinci okuma 0 fark. Ayrıntı: `DATA_SOURCES.md`.
   Belge listesi: `../_ortak/YENILEME17-VERI.md`. ÖSYM sunucusundan otomatik indirme yapılmaz.
 - **Faz 2–3:** puan hesaplama (resmî formül ve resmî örnekle test), oturum bilgileri, asgari ALES şartları, rehber yazıları; kalite denetimi.
 

@@ -1,0 +1,256 @@
+{
+ "kilavuz": {
+  "1": {
+   "oturumlar": {
+    "ALES/1": {
+     "sinavTarihi": "2026-05-10",
+     "basvuruBaslangic": "2026-03-25",
+     "basvuruBitis": "2026-04-02",
+     "ucretSonGun": "2026-04-03",
+     "gecBasvuruGunu": "2026-04-09"
+    },
+    "ALES/2": {
+     "sinavTarihi": "2026-07-26",
+     "basvuruBaslangic": "2026-06-10",
+     "basvuruBitis": "2026-06-18",
+     "ucretSonGun": "2026-06-19",
+     "gecBasvuruGunu": "2026-06-25"
+    },
+    "ALES/3": {
+     "sinavTarihi": "2026-11-29",
+     "basvuruBaslangic": "2026-10-07",
+     "basvuruBitis": "2026-10-15",
+     "ucretSonGun": "2026-10-16",
+     "gecBasvuruGunu": "2026-10-21"
+    }
+   },
+   "baslangicSaati": "10:15",
+   "sureDakika": 150,
+   "ucretTL": 1200,
+   "gecBasvuruArtisYuzde": 50,
+   "sayisalSoru": 50,
+   "sozelSoru": 50,
+   "gecerlilikYil": 5,
+   "standartPuanOrtalama": 50,
+   "standartPuanSS": 10,
+   "agirlik": {
+    "SAY": [
+     0.75,
+     0.25
+    ],
+    "SOZ": [
+     0.25,
+     0.75
+    ],
+    "EA": [
+     0.5,
+     0.5
+    ]
+   },
+   "donusumFormulu": "ALES Puanı = 70 + 30 [ 2 (AP – X) – S ] / ( 2 (B – X) – S )  ; AP: adayın ağırlıklı puanı, X: ağırlıklı puanların ortalaması, S: ağırlıklı puanların standart sapması, B: ağırlıklı puanların en büyüğü",
+   "lisansustu": {
+    "ylVeDoktoraEnAz": 55,
+    "lisanslaDoktoraEnAz": 80,
+    "alesAgirligiEnAzYuzde": 50,
+    "uzmanlikMezunuSenatoAlt": 55,
+    "uzmanlikMezunuSenatoUst": 75,
+    "sanattaYeterlikSozelYL": 55,
+    "sanattaYeterlikSozelLisans": 80,
+    "temelTipTusEnAz": 50,
+    "temelTipAlesSayisalEnAz": 55
+   },
+   "kadroBasariPuani": 70
+  },
+  "2": {
+   "oturumlar": {
+    "ALES/1": {
+     "sinavTarihi": "2026-05-10",
+     "basvuruBaslangic": "2026-03-25",
+     "basvuruBitis": "2026-04-02",
+     "ucretSonGun": "2026-04-03",
+     "gecBasvuruGunu": "2026-04-09"
+    },
+    "ALES/2": {
+     "sinavTarihi": "2026-08-02",
+     "basvuruBaslangic": "2026-06-10",
+     "basvuruBitis": "2026-06-18",
+     "ucretSonGun": "2026-06-19",
+     "gecBasvuruGunu": "2026-06-25"
+    },
+    "ALES/3": {
+     "sinavTarihi": "2026-11-29",
+     "basvuruBaslangic": "2026-10-07",
+     "basvuruBitis": "2026-10-15",
+     "ucretSonGun": "2026-10-16",
+     "gecBasvuruGunu": "2026-10-21"
+    }
+   },
+   "baslangicSaati": "10:15",
+   "sureDakika": 150,
+   "ucretTL": 1200,
+   "gecBasvuruArtisYuzde": 50,
+   "sayisalSoru": 50,
+   "sozelSoru": 50,
+   "gecerlilikYil": 5,
+   "standartPuanOrtalama": 50,
+   "standartPuanSS": 10,
+   "agirlik": {
+    "SAY": [
+     0.75,
+     0.25
+    ],
+    "SOZ": [
+     0.25,
+     0.75
+    ],
+    "EA": [
+     0.5,
+     0.5
+    ]
+   },
+   "donusumFormulu": "ALES Puanı = 70 + 30 [ 2 (AP – X) – S ] / ( 2 (B – X) – S )  ; AP: adayın ağırlıklı puanı, X: ağırlıklı puanların ortalaması, S: ağırlıklı puanların standart sapması, B: ağırlıklı puanların en büyüğü",
+   "lisansustu": {
+    "ylVeDoktoraEnAz": 55,
+    "lisanslaDoktoraEnAz": 80,
+    "alesAgirligiEnAzYuzde": 50,
+    "uzmanlikMezunuSenatoAlt": 55,
+    "uzmanlikMezunuSenatoUst": 75,
+    "sanattaYeterlikSozelYL": 55,
+    "sanattaYeterlikSozelLisans": 80,
+    "temelTipTusEnAz": 50,
+    "temelTipAlesSayisalEnAz": 55
+   },
+   "kadroBasariPuani": 70
+  },
+  "3": {
+   "oturumlar": {
+    "ALES/1": {
+     "sinavTarihi": "2026-05-10",
+     "basvuruBaslangic": "2026-03-25",
+     "basvuruBitis": "2026-04-02",
+     "ucretSonGun": "2026-04-03",
+     "gecBasvuruGunu": "2026-04-09"
+    },
+    "ALES/2": {
+     "sinavTarihi": "2026-08-02",
+     "basvuruBaslangic": "2026-06-10",
+     "basvuruBitis": "2026-06-18",
+     "ucretSonGun": "2026-06-19",
+     "gecBasvuruGunu": "2026-06-25"
+    },
+    "ALES/3": {
+     "sinavTarihi": "2026-11-29",
+     "basvuruBaslangic": "2026-10-07",
+     "basvuruBitis": "2026-10-15",
+     "ucretSonGun": "2026-10-16",
+     "gecBasvuruGunu": "2026-10-21"
+    }
+   },
+   "baslangicSaati": "10:15",
+   "sureDakika": 150,
+   "ucretTL": 1200,
+   "gecBasvuruArtisYuzde": 50,
+   "sayisalSoru": 50,
+   "sozelSoru": 50,
+   "gecerlilikYil": 5,
+   "standartPuanOrtalama": 50,
+   "standartPuanSS": 10,
+   "agirlik": {
+    "SAY": [
+     0.75,
+     0.25
+    ],
+    "SOZ": [
+     0.25,
+     0.75
+    ],
+    "EA": [
+     0.5,
+     0.5
+    ]
+   },
+   "donusumFormulu": "ALES Puanı = 70 + 30 [ 2 (AP – X) – S ] / ( 2 (B – X) – S )  ; AP: adayın ağırlıklı puanı, X: ağırlıklı puanların ortalaması, S: ağırlıklı puanların standart sapması, B: ağırlıklı puanların en büyüğü",
+   "lisansustu": {
+    "ylVeDoktoraEnAz": 55,
+    "lisanslaDoktoraEnAz": 80,
+    "alesAgirligiEnAzYuzde": 50,
+    "uzmanlikMezunuSenatoAlt": 55,
+    "uzmanlikMezunuSenatoUst": 75,
+    "sanattaYeterlikSozelYL": 55,
+    "sanattaYeterlikSozelLisans": 80,
+    "temelTipTusEnAz": 50,
+    "temelTipAlesSayisalEnAz": 55
+   },
+   "kadroBasariPuani": 70
+  }
+ },
+ "yonetmelik": {
+  "md5BasariPuani": 70,
+  "md5GecerlilikYil": 5,
+  "md6AlesEnAz": 70,
+  "md6DilEnAz": 50,
+  "md6DilKadrolariDilEnAz": 80,
+  "md6MuafiyetteAlesKabul": 70,
+  "md7YasSiniriYururlukte": false,
+  "md10OnKat": 10,
+  "md10": {
+   "dil": {
+    "ales": 40,
+    "dil": 60
+   },
+   "diger": {
+    "ales": 60,
+    "dil": 40
+   },
+   "myo": {
+    "ales": 70,
+    "lisans": 30
+   }
+  },
+  "md11SozluBaraj": 60,
+  "md12": {
+   "dil": {
+    "ales": 30,
+    "lisans": 10,
+    "dil": 30,
+    "giris": 30
+   },
+   "diger": {
+    "ales": 30,
+    "lisans": 30,
+    "dil": 10,
+    "giris": 30
+   },
+   "myo": {
+    "ales": 35,
+    "lisans": 30,
+    "giris": 35
+   }
+  },
+  "md12Baraj": 65,
+  "md15SozluBaraj": 70,
+  "md15_3": {
+   "onKat": 4,
+   "on": {
+    "ales": 40,
+    "dil": 30,
+    "lisans": 30
+   },
+   "yaziliBaraj": 70,
+   "nihai": {
+    "ales": 25,
+    "lisans": 25,
+    "dil": 20,
+    "yazili": 30
+   },
+   "nihaiBaraj": 70
+  },
+  "rgSayilari": {
+   "asil": 30590,
+   "d2019": 30907,
+   "d2026": 33188
+  },
+  "md15FikraSayisiAsilMetinde": 1,
+  "notlar": "Asıl metinde md.15 tek fıkralı; 2026 değişikliği (RG 33188, 6/3/2026) doğrudan '(3)' numaralı fıkra ekliyor, yani arada md.15'e (2) fıkrasını ekleyen ve elimizde olmayan en az bir değişiklik yönetmeliği olmalı (2019 ile 2026 arası değişiklik geçmişinde boşluk). 2019 değişikliği (RG 30907, 3/10/2019) md.7(1) birinci cümlesini (35 yaş sınırı) yürürlükten kaldırdı, 7(3)-(4)'ü değiştirdi (öğr. gör. için 'lisans ve yüksek lisansı birlikte veren programlardan mezun olmak' seçeneği eklendi) ve geçici md.2'yi (tezsiz YL mezunları) ekledi; 2019 metnindeki RG tablosu yalnız 30590'ı listeliyor (öncesinde değişiklik yok). 2026 dosyasında 'yayımlandığı RG' tablosu yok. md.10/12 'dil' kategorisi 6(4) kapsamındaki kadrolar (MYO'daki bu kadrolar dahil); md.12 MYO'da 'ALES notunun %35'i' ifadesi geçiyor. md.11: yabancı dille eğitim yapılan programlarda senato kararıyla sözlüde 60+ alanlara yazılı da yapılabilir, giriş puanı ikisinin aritmetik ortalaması. md.14(2): MYO'da 6(4) dışındaki kadrolarda yabancı dil şartı yok."
+ }
+}
