@@ -9,23 +9,27 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("ALES 2027 sınav takvimi – Lisansüstü Yolu", "2027-ALES/1, ALES/2 ve ALES/3 başvuru, geç başvuru, sınav ve sonuç tarihleri ÖSYM takviminden; 2026 oturumlarının kılavuz tarihleri.", "/takvim/");
 
+/** 640 px altında satırlar kart olur: başlık satırı gizlenir, her hücre kendi etiketini gösterir */
+const HUCRE = "py-3 pr-3 max-sm:flex max-sm:justify-between max-sm:gap-3 max-sm:p-0 max-sm:pt-1";
+const Et = ({ children }: { children: string }) => <span className="text-soluk font-normal sm:hidden">{children}</span>;
+
 function Tablo({ baslik, oturumlar, sonuc }: { baslik: string; oturumlar: Record<string, Oturum>; sonuc: boolean }) {
   return (
     <TabloKutusu ad={baslik}>
-      <table className="w-full min-w-[34rem] border-collapse text-left">
+      <table className="w-full border-collapse text-left sm:min-w-[34rem]">
         <caption className="sr-only">{baslik}</caption>
-        <thead><tr className="border-b-2 border-metin text-sm text-soluk">
+        <thead className="max-sm:sr-only"><tr className="border-b-2 border-metin text-sm text-soluk">
           <th scope="col" className="py-2 pr-3 font-semibold">Oturum</th><th scope="col" className="py-2 pr-3 font-semibold">Başvuru</th>
           <th scope="col" className="py-2 pr-3 font-semibold">Geç başvuru</th><th scope="col" className="py-2 pr-3 font-semibold">Sınav</th>
           {sonuc && <th scope="col" className="py-2 font-semibold">Sonuç</th>}
         </tr></thead>
         <tbody>{Object.entries(oturumlar).map(([ad, o]) => (
-          <tr key={ad} className="border-b border-cizgi align-top">
-            <th scope="row" className="py-3 pr-3 font-serif text-lg font-semibold">{ad}</th>
-            <td className="rakam py-3 pr-3">{aralikYaz(o.basvuru.baslangic, o.basvuru.bitis)}</td>
-            <td className="rakam py-3 pr-3">{tarihYaz(o.gecBasvuruGunu)}</td>
-            <td className="rakam py-3 pr-3 font-semibold">{tarihYaz(o.sinavTarihi, true)}</td>
-            {sonuc && <td className="rakam py-3">{o.sonucTarihi ? tarihYaz(o.sonucTarihi) : "—"}</td>}
+          <tr key={ad} className="border-b border-cizgi align-top max-sm:block max-sm:py-3">
+            <th scope="row" className="py-3 pr-3 font-serif text-lg font-semibold max-sm:block max-sm:p-0">{ad}</th>
+            <td className={HUCRE}><Et>Başvuru</Et><span className="rakam">{aralikYaz(o.basvuru.baslangic, o.basvuru.bitis)}</span></td>
+            <td className={HUCRE}><Et>Geç başvuru</Et><span className="rakam">{tarihYaz(o.gecBasvuruGunu)}</span></td>
+            <td className={`${HUCRE} font-semibold`}><Et>Sınav</Et><span className="rakam">{tarihYaz(o.sinavTarihi, true)}</span></td>
+            {sonuc && <td className={HUCRE}><Et>Sonuç</Et><span className="rakam">{o.sonucTarihi ? tarihYaz(o.sonucTarihi) : "—"}</span></td>}
           </tr>))}</tbody>
       </table>
     </TabloKutusu>

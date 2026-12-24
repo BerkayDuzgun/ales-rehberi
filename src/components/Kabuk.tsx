@@ -33,7 +33,7 @@ export function UstCubuk() {
           <Moon size={20} className="ikon-acik" /><Sun size={20} className="ikon-koyu" /></button>
       </div>
       <div className="cift-cizgi mx-auto max-w-5xl px-4">
-        <nav aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+        <nav aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none] max-md:pr-12 max-md:[mask-image:linear-gradient(to_right,#000_82%,transparent)]">
           {MENU.map(([h, a]) => {
             const e = etkin(yol, h);
             return <Link key={h} href={h} aria-current={e ? "page" : undefined}

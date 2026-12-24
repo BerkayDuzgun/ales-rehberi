@@ -32,7 +32,7 @@ export function NetHesap({ soru }: { soru: { sayisal: number; sozel: number } })
                 ))}
               </div>
               <p aria-live="polite" className="mt-2">
-                {hata ? <span className="text-sm font-semibold text-uyari">Doğru ve yanlış toplamı 0 ile {n} arasında olmalı.</span>
+                {hata ? <span className="text-sm font-semibold text-uyari">Doğru ve yanlış tam sayı olmalı; toplamları en fazla {n}.</span>
                   : <>Net: <strong className="rakam font-serif text-2xl">{net === null ? "—" : sayiYaz(net)}</strong></>}
               </p>
             </fieldset>

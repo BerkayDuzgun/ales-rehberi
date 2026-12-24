@@ -35,6 +35,8 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
   const girdiler = [...new Set([...Object.keys(d.on), ...Object.keys(d.nihai)])] as Girdi[];
   const puan = Object.fromEntries(girdiler.map((g) => [g, g === "ales" && muaf && kat !== "oncelikliDoktora" ? veri.muafiyetAles : puanOku(deger[g] ?? "")])) as Record<Girdi, number | null>;
   const hatali = girdiler.filter((g) => Number.isNaN(puan[g]));
+  // 100'lük alana 4'lük/5'lik not yazılmış olabilir: hesaplanır ama uyarılır
+  const lisansKucuk = puan.lisans != null && !Number.isNaN(puan.lisans) && puan.lisans > 0 && puan.lisans <= 5;
   const temiz = Object.fromEntries(girdiler.map((g) => [g, Number.isNaN(puan[g]) ? null : puan[g]]));
   const on = agirlikli(d.on, temiz), nihai = agirlikli(d.nihai, temiz);
   const nihaiBaraj = d.nihaiBaraj ?? veri.nihaiBaraj;
@@ -73,7 +75,7 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
               disabled={g === "ales" && muaf && kat !== "oncelikliDoktora"}
               aria-invalid={hatali.includes(g) || undefined} aria-describedby={`${id}-${g}-a`}
               onChange={(e) => setDeger({ ...deger, [g]: e.target.value })} />
-            <p id={`${id}-${g}-a`} className={`mt-1 text-sm ${hatali.includes(g) ? "font-semibold text-uyari" : "text-soluk"}`}>{hatali.includes(g) ? "0 ile 100 arasında bir sayı yaz." : ACIKLAMA[g]}</p>
+            <p id={`${id}-${g}-a`} className={`mt-1 text-sm ${hatali.includes(g) || (g === "lisans" && lisansKucuk) ? "font-semibold text-uyari" : "text-soluk"}`}>{hatali.includes(g) ? "0 ile 100 arasında bir sayı yaz." : g === "lisans" && lisansKucuk ? "Bu 4'lük ya da 5'lik not gibi görünüyor; 100'lük karşılığını yaz." : ACIKLAMA[g]}</p>
             {g === "ales" && kat !== "oncelikliDoktora" && (
               <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                 <input type="checkbox" className="size-4" checked={muaf} onChange={(e) => setMuaf(e.target.checked)} />
@@ -88,7 +90,7 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
         <Sonuc ad="Ön değerlendirme" deger={on} formul={formul(d.on)}
           not={`Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
         <Sonuc ad="Nihai değerlendirme" deger={nihai} formul={formul(d.nihai)}
-          not={nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
+          not={nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
       </div>
       {denetim.length > 0 && (
         <ul className="mt-4 space-y-1" aria-label="Asgari şartlar">

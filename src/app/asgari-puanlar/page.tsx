@@ -53,13 +53,13 @@ function Bolum({ baslik, alt, satirlar }: { baslik: string; alt: string; satirla
       <h2 className="text-2xl font-semibold">{baslik}</h2>
       <p className="mt-1 mb-3 text-soluk">{alt}</p>
       <TabloKutusu ad={`${baslik} asgari puan tablosu`}>
-        <table className="w-full min-w-[36rem] border-collapse text-left">
-          <thead><tr className="border-b-2 border-metin text-sm text-soluk"><th scope="col" className="py-2 pr-3">Durum</th><th scope="col" className="py-2 pr-3">Asgari ALES</th><th scope="col" className="py-2 pr-3">Puan türü</th><th scope="col" className="py-2">Kaynak</th></tr></thead>
+        <table className="w-full border-collapse text-left sm:min-w-[36rem]">
+          <thead className="max-sm:sr-only"><tr className="border-b-2 border-metin text-sm text-soluk"><th scope="col" className="py-2 pr-3">Durum</th><th scope="col" className="py-2 pr-3">Asgari ALES</th><th scope="col" className="py-2 pr-3">Puan türü</th><th scope="col" className="py-2">Kaynak</th></tr></thead>
           <tbody>{satirlar.map(([d, p, t, k]) => (
-            <tr key={d} className="border-b border-cizgi align-top">
-              <th scope="row" className="py-3 pr-3 font-normal">{d}</th>
-              <td className={`py-3 pr-3 ${/^\d+$/.test(p) ? "rakam font-serif text-2xl font-semibold" : "text-sm"}`}>{p}</td>
-              <td className="py-3 pr-3 text-sm">{t}</td><td className="py-3 text-sm text-soluk">{k}</td>
+            <tr key={d} className="border-b border-cizgi align-top max-sm:block max-sm:py-3">
+              <th scope="row" className="py-3 pr-3 font-normal max-sm:block max-sm:p-0 max-sm:font-semibold">{d}</th>
+              <td className={`py-3 pr-3 max-sm:block max-sm:p-0 max-sm:pt-1 ${/^\d+$/.test(p) ? "rakam font-serif text-2xl font-semibold" : "text-sm"}`}>{p}</td>
+              <td className="py-3 pr-3 text-sm max-sm:block max-sm:p-0 max-sm:pt-1"><span className="text-soluk sm:hidden">Puan türü: </span>{t}</td><td className="py-3 text-sm text-soluk max-sm:block max-sm:p-0 max-sm:pt-1"><span className="sm:hidden">Kaynak: </span>{k}</td>
             </tr>))}</tbody>
         </table>
       </TabloKutusu>

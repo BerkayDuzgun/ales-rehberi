@@ -17,6 +17,7 @@ export function GecerlilikHesap({ yil, hazir }: { yil: number; hazir: { ad: stri
   }, []);
   const gecerli = isoGecerliMi(sonuc), bitis = gecerli ? yilEkle(sonuc, yil) : null;
   const durum = (gun: string) => {
+    if (gunFarki(sonuc, gun) < 0) return { iyi: false, metin: `puan henüz yok (sonuç ${tarihYaz(sonuc)} tarihinde açıklanır)` };
     const f = gunFarki(gun, bitis!);
     if (f > 0) return { iyi: true, metin: `geçerli (bitişe ${f.toLocaleString("tr-TR")} gün var)` };
     if (f === 0) return { iyi: null, metin: "geçerliliğin son günü: kurumla mutlaka teyit et" };
@@ -48,7 +49,7 @@ export function GecerlilikHesap({ yil, hazir }: { yil: number; hazir: { ad: stri
         {bitis ? (
           <>
             <p className="ust">Geçerlilik bitişi</p>
-            <p className="mt-1 font-serif text-3xl font-semibold"><span className="rakam">{tarihYaz(bitis, true)}</span></p>
+            <p className="mt-1 font-serif text-3xl font-semibold tabular-nums">{tarihYaz(bitis, true)}</p>
             <p className="mt-1 text-soluk">{tarihYaz(sonuc)} + {yil} yıl</p>
             <ul className="mt-3 space-y-1">
               {bugun && <li>Bugün: <Durum {...durum(bugun)} /></li>}

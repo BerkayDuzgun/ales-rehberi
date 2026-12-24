@@ -6,13 +6,13 @@ export const metadata = pageMeta("ALES sık sorulan sorular – Lisansüstü Yol
 
 /** Sorular: ALES ile ilgili olanlar kılavuz ve yönetmelikten (kaynak yanıtın içinde), sonrakiler sitenin kendisiyle ilgili. */
 const s = ALES.sinav, lu = ALES.lisansustuKilavuz, oe = ALES.ogretimElemani;
-const SORULAR: { s: string; c: string }[] = [
+const SORULAR: { s: string; c: string; git?: [string, string] }[] = [
   { s: "ALES sonucu kaç yıl geçerli?", c: `Sonuçların açıklandığı tarihten itibaren ${s.gecerlilikYil} yıl (ÖSYM kılavuzu md. 1.5, yönetmelik md. 5). Süre sınav gününden değil sonuç gününden başlar.` },
   { s: "Yüksek lisans için kaç ALES gerekir?", c: `ÖSYM 2026-ALES kılavuzu md. 1.7'ye göre programın puan türünde en az ${lu.yuksekLisansVeDoktora}; lisans diplomasıyla doktora için en az ${lu.lisanslaDoktora}. Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak.` },
   { s: "Araştırma görevlisi olmak için kaç ALES gerekir?", c: `Alanındaki puan türünde en az ${oe.md6.alesEnAz} ve merkezi yabancı dil sınavından en az ${oe.md6.yabanciDilEnAz} (yönetmelik md. 6). Senatolar daha yüksek puan isteyebilir.` },
   { s: "Araştırma görevlisi için yaş sınırı var mı?", c: "Yönetmeliğin asıl metnindeki 35 yaş sınırı 3 Ekim 2019 tarihli değişiklikle kaldırıldı. Devlet üniversitelerinde tezli yüksek lisans, doktora ya da sanatta yeterlik öğrencisi olma şartı sürüyor." },
   { s: "ALES'te kaç soru var, süre ne kadar?", c: `${s.testler.sayisal} sayısal ve ${s.testler.sozel} sözel soru; cevaplama süresi ${s.sureDakika} dakika, sınav saat ${s.baslangicSaati}'te başlar (2026 kılavuzu).` },
-  { s: "Netlerimle ALES puanımı hesaplayabilir miyim?", c: "Kesin olarak hayır. Puan, oturumdaki adayların ham puan ortalaması ve standart sapmasına göre hesaplanır; bu sayılar kılavuzda ve sonuçlarda yer almaz. Bu sitede yalnızca neti (doğru − yanlış ÷ 4) hesaplıyoruz." },
+  { s: "Netlerimle ALES puanımı hesaplayabilir miyim?", c: "Kesin olarak hayır. Puan, oturumdaki adayların ham puan ortalaması ve standart sapmasına göre hesaplanır; bu sayılar kılavuzda ve sonuçlarda yer almaz. Bu sitede yalnızca neti (doğru − yanlış ÷ 4) hesaplıyoruz.", git: ["/rehber/ales-puani-nasil-hesaplanir/", "Net hesaplayıcıya git"] },
   { s: "Doktora yaptım, kadro başvurusunda ALES gerekir mi?", c: `Hayır. Doktora, sanatta yeterlik ya da tıpta, diş hekimliğinde, eczacılıkta, veteriner hekimlikte uzmanlık tamamlayanlarda merkezi sınav şartı aranmaz ve değerlendirmede ALES puanı ${oe.md6.muafiyetteAlesKabul} sayılır (yönetmelik md. 6, 14).` },
   { s: "Lisansüstü Yolu resmî bir site mi?", c: "Hayır. ÖSYM, YÖK veya herhangi bir üniversiteyle bağı olmayan bağımsız bir rehberdir. Sınav ve başvuru işlemleri yalnızca ilgili kurumların resmî sistemlerinden yapılır." },
   { s: "Girdiğim bilgiler bir yere gönderiliyor mu?", c: "Hayır. Üyelik yoktur; hesaplayıcılara yazdığın değerler yalnızca tarayıcında işlenir, sunucuya gönderilmez." },
@@ -22,6 +22,6 @@ const SORULAR: { s: string; c: string }[] = [
 export default function Sayfa() {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: SORULAR.map((q) => ({ "@type": "Question", name: q.s, acceptedAnswer: { "@type": "Answer", text: q.c } })) };
   return <article className="yazi"><JsonLd veri={ld} /><p className="ust">Yardım</p><h1>Sık sorulan sorular</h1>
-    {SORULAR.map((q) => <section key={q.s}><h2>{q.s}</h2><p>{q.c}</p></section>)}
+    {SORULAR.map((q) => <section key={q.s}><h2>{q.s}</h2><p>{q.c}</p>{q.git && <p><Link href={q.git[0]}>{q.git[1]}</Link></p>}</section>)}
     <p className="mt-8 text-soluk">Sorunun yanıtı burada yoksa <Link href="/iletisim/">bize yaz</Link>.</p></article>;
 }
