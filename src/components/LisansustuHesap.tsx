@@ -54,7 +54,7 @@ export function LisansustuHesap({ veri }: { veri: LisansustuVeri }) {
         {SATIR.map(({ k, ad, acik }) => (
           <div key={k} className="grid grid-cols-[1fr_6.5rem] gap-x-3 gap-y-1">
             <label htmlFor={`${id}-${k}`} className="font-semibold">{ad}</label>
-            <label htmlFor={`${id}-${k}-w`} className="text-sm font-semibold">Oran<span className="sr-only">: {ad}</span> (%)</label>
+            <label htmlFor={`${id}-${k}-w`} className="text-sm font-semibold"><span className="sr-only">{ad} </span>Oran (%)</label>
             <input id={`${id}-${k}`} className="alan rakam" inputMode="decimal" autoComplete="off" placeholder="0–100" value={puan[k] ?? ""}
               aria-invalid={hatali(p[k]) || undefined} aria-describedby={`${id}-${k}-a`} onChange={(e) => setPuan({ ...puan, [k]: e.target.value })} />
             <input id={`${id}-${k}-w`} className="alan rakam" inputMode="decimal" autoComplete="off" placeholder="%" value={agirlik[k] ?? ""}

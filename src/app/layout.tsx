@@ -24,7 +24,17 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 const TEMA = `try{var t=JSON.parse(localStorage.getItem("ales:tema"));if(t==="koyu"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.tema="koyu"}catch(e){}try{var o=JSON.parse(localStorage.getItem("ales:cerez"));if(o&&o!=="bekliyor")document.documentElement.dataset.onay=o}catch(e){}`;
 const ALT = [["/sss/", "Sık sorulanlar"], ["/hakkinda/", "Hakkında"], ["/iletisim/", "İletişim"], ["/gizlilik-politikasi/", "Gizlilik"], ["/cerez-politikasi/", "Çerez politikası"], ["/cerez-politikasi/#tercih", "Çerez tercihleri"], ["/kullanim-kosullari/", "Kullanım koşulları"]] as const;
 /** Kardeş siteler: aynı ekibin yayındaki rehberleri */
-const KARDES = [["https://universiteyolu.com", "Üniversite Yolu", "YKS tercih rehberi"], ["https://kadroyolu.com.tr", "Kadro Yolu", "KPSS tercih rehberi"], ["https://liseyolu.com.tr", "Lise Yolu", "LGS lise rehberi"]] as const;
+const KARDES: { url: string; ad: string; tur: string; yayinda: boolean }[] = [
+  { url: "https://universiteyolu.com", ad: "Üniversite Yolu", tur: "YKS tercih rehberi", yayinda: true },
+  { url: "https://kadroyolu.com.tr", ad: "Kadro Yolu", tur: "KPSS tercih rehberi", yayinda: true },
+  { url: "https://liseyolu.com.tr", ad: "Lise Yolu", tur: "LGS lise rehberi", yayinda: true },
+  { url: "https://uzmanlikyolu.com", ad: "Uzmanlık Yolu", tur: "TUS tercih rehberi", yayinda: false },
+  { url: "https://disuzmanyolu.com", ad: "Diş Uzman Yolu", tur: "DUS tercih rehberi", yayinda: false },
+];
+/* Yayında olmayan site gösterilmez (kırık bağlantı yayımlanmaz). Açmak için yayinda: true yap
+   ya da yayın ortamında NEXT_PUBLIC_KARDES_YAYINDA="lisansustuyolu.com,uzmanlikyolu.com" gibi alan adlarını ver. */
+const ACIK = (process.env.NEXT_PUBLIC_KARDES_YAYINDA ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const KARDES_GORUNEN = KARDES.filter((k) => k.yayinda || ACIK.includes(new URL(k.url).hostname));
 
 export default function Yerlesim({ children }: { children: ReactNode }) {
   return (
@@ -38,7 +48,7 @@ export default function Yerlesim({ children }: { children: ReactNode }) {
         <footer className="yazdirma mt-12 border-t border-metin px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-sm text-soluk md:pb-8">
           <div className="mx-auto max-w-5xl">
             <nav aria-label="Alt bilgi" className="flex flex-wrap gap-x-5">{ALT.map(([h, a]) => <Link key={h} href={h} prefetch={false} className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline">{a}</Link>)}</nav>
-            <nav aria-label="Diğer rehberler" className="mt-2 flex flex-wrap items-center gap-x-5"><span>Diğer rehberler:</span>{KARDES.map(([h, a, t]) => <a key={h} href={h} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{a}<span className="sr-only"> ({t})</span></a>)}</nav>
+            <nav aria-label="Diğer rehberler" className="mt-2 flex flex-wrap items-center gap-x-5"><span>Diğer rehberler:</span>{KARDES_GORUNEN.map((k) => <a key={k.url} href={k.url} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{k.ad}<span className="sr-only"> ({k.tur})</span></a>)}</nav>
             <p className="mt-2 max-w-2xl">Lisansüstü Yolu bağımsız bir rehberdir; ÖSYM, YÖK veya herhangi bir üniversiteyle bağı yoktur. Sınav sonuçları ve başvurular yalnızca ilgili kurumların resmî sistemlerinden yürütülür.</p>
           </div>
         </footer>
