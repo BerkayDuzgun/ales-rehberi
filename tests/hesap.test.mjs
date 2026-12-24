@@ -1,7 +1,7 @@
 // node --import ./tests/ts-yukle.mjs --test tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { agirlikli, gunFarki, hamPuan, isoGecerliMi, puanOku, yilEkle } from "../src/lib/hesap.ts";
+import { agirlikli, gunFarki, hamPuan, isoGecerliMi, lisansustuPuan, puanOku, yilEkle } from "../src/lib/hesap.ts";
 import { aralikYaz, sayiYaz, tarihYaz } from "../src/lib/bicim.ts";
 import ales from "../public/data/ales.json" with { type: "json" };
 
@@ -38,4 +38,14 @@ test("ham puan ve biçimler", () => {
   assert.equal(aralikYaz("2027-02-24", "2027-03-04"), "24 Şubat – 4 Mart 2027");
   assert.equal(aralikYaz("2027-10-12", "2027-10-20"), "12 – 20 Ekim 2027");
   assert.equal(sayiYaz(72.456), "72,46"); assert.equal(sayiYaz(70), "70"); assert.equal(sayiYaz(68.5), "68,5");
+});
+
+test("lisansüstü başvuru puanı: ağırlık toplamı 100 olmalı, boş ağırlık kullanılmaz", () => {
+  // %60 ALES + %20 lisans + %20 mülakat: 0,6·80 + 0,2·70 + 0,2·90 = 48 + 14 + 18 = 80
+  assert.equal(lisansustuPuan([{ puan: 80, agirlik: 60 }, { puan: 70, agirlik: 20 }, { puan: 90, agirlik: 20 }, { puan: null, agirlik: null }]).puan, 80);
+  assert.deepEqual(lisansustuPuan([{ puan: 80, agirlik: 50 }, { puan: 70, agirlik: 30 }]), { toplamAgirlik: 80, puan: null });
+  assert.equal(lisansustuPuan([{ puan: 80, agirlik: 50 }, { puan: null, agirlik: 50 }]).puan, null);
+  assert.equal(lisansustuPuan([{ puan: 75, agirlik: 100 }, { puan: 10, agirlik: 0 }]).puan, 75);
+  assert.equal(lisansustuPuan([{ puan: 60, agirlik: 33.3 }, { puan: 60, agirlik: 33.3 }, { puan: 60, agirlik: 33.4 }]).toplamAgirlik, 100);
+  assert.equal(ales.lisansustuKilavuz.alesAgirligiEnAzYuzde, 50);
 });

@@ -31,9 +31,9 @@ if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL &
   console.warn("UYARI: NEXT_PUBLIC_SITE_URL boş; canonical, sitemap ve og adresleri localhost olacak.");
 
 /** Üst menü (dar ekranda yatay kayar) */
-export const MENU = [["/takvim/", "Takvim"], ["/gecerlilik-suresi/", "Geçerlilik"], ["/kadro-puani/", "Kadro puanı"], ["/asgari-puanlar/", "Asgari puanlar"], ["/rehber/", "Rehber"], ["/sss/", "SSS"]] as const;
+export const MENU = [["/takvim/", "Takvim"], ["/gecerlilik-suresi/", "Geçerlilik"], ["/kadro-puani/", "Kadro puanı"], ["/lisansustu-puani/", "Lisansüstü puanı"], ["/asgari-puanlar/", "Asgari puanlar"], ["/rehber/", "Rehber"], ["/sss/", "SSS"]] as const;
 
-export const PAGES = ["/", "/takvim/", "/gecerlilik-suresi/", "/kadro-puani/", "/asgari-puanlar/", "/rehber/", "/sss/", "/hakkinda/", "/iletisim/",
+export const PAGES = ["/", "/takvim/", "/gecerlilik-suresi/", "/kadro-puani/", "/lisansustu-puani/", "/asgari-puanlar/", "/rehber/", "/sss/", "/hakkinda/", "/iletisim/",
   "/gizlilik-politikasi/", "/cerez-politikasi/", "/kullanim-kosullari/"];
 
 /** Paylaşım görseli: kimlik ortadaki 630×630 karede (WhatsApp kare kırpar). Değişince dosya adındaki sürümü artır. */

@@ -19,7 +19,7 @@ export default function Ana() {
     [`${ALES.sinav.gecerlilikYil} yıl`, "ALES sonucunun geçerlilik süresi, açıklandığı günden itibaren", "/gecerlilik-suresi/", "Süreni hesapla"],
     [`${OE.md6.alesEnAz}`, "araştırma görevlisi ve öğretim görevlisi için asgari ALES", "/kadro-puani/", "Kadro puanını hesapla"],
     [`${LU.yuksekLisansVeDoktora}`, "yüksek lisans için asgari ALES (kılavuz md. 1.7)", "/asgari-puanlar/", "Bütün asgari puanlar"],
-    [`${LU.lisanslaDoktora}`, "lisans diplomasıyla doktora için asgari ALES (kılavuz md. 1.7)", "/rehber/lisansustu-ales-sarti/", "Lisansüstü şartları"],
+    [`%${LU.alesAgirligiEnAzYuzde}`, "lisansüstü başvuru puanında ALES'in en düşük ağırlığı (kılavuz md. 1.7)", "/lisansustu-puani/", "Başvuru puanını hesapla"],
   ];
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">

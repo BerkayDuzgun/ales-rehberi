@@ -46,3 +46,13 @@ export function agirlikliPuan(spSayisal: number, spSozel: number, w: { sayisal: 
 export function hamPuan(dogru: number, yanlis: number): number {
   return dogru - yanlis / 4;
 }
+
+/** Lisansüstü başvuru puanı: ağırlıkları kullanıcı ilandan girer (kılavuz md. 1.7: ALES en az %50).
+ *  Ağırlığı boş/0 olan bileşen kullanılmaz. Toplam ağırlık 100 değilse ya da kullanılan bir bileşenin puanı yoksa puan null. */
+export interface Bilesen { puan: number | null; agirlik: number | null }
+export function lisansustuPuan(b: Bilesen[]): { toplamAgirlik: number; puan: number | null } {
+  const kullanilan = b.filter((x) => x.agirlik !== null && x.agirlik > 0);
+  const toplamAgirlik = Math.round(kullanilan.reduce((t, x) => t + x.agirlik!, 0) * 1000) / 1000;
+  if (toplamAgirlik !== 100 || kullanilan.some((x) => x.puan === null || !Number.isFinite(x.puan))) return { toplamAgirlik, puan: null };
+  return { toplamAgirlik, puan: kullanilan.reduce((t, x) => t + (x.puan! * x.agirlik!) / 100, 0) };
+}
