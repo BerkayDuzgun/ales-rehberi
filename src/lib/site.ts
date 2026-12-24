@@ -30,10 +30,11 @@ export const SITE_GUNCELLEME = "2026-12-24";
 if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL && typeof window === "undefined")
   console.warn("UYARI: NEXT_PUBLIC_SITE_URL boş; canonical, sitemap ve og adresleri localhost olacak.");
 
-/** Üst menü: yalnızca var olan sayfalar. Puan hesaplama, oturumlar ve şartlar veriler doğrulanınca (Faz 2) eklenir. */
-export const MENU = [["/", "Ana sayfa"], ["/sss/", "Sık sorulanlar"], ["/hakkinda/", "Hakkında"]] as const;
+/** Üst menü (dar ekranda yatay kayar) */
+export const MENU = [["/takvim/", "Takvim"], ["/gecerlilik-suresi/", "Geçerlilik"], ["/kadro-puani/", "Kadro puanı"], ["/asgari-puanlar/", "Asgari puanlar"], ["/rehber/", "Rehber"], ["/sss/", "SSS"]] as const;
 
-export const PAGES = ["/", "/sss/", "/hakkinda/", "/iletisim/", "/gizlilik-politikasi/", "/cerez-politikasi/", "/kullanim-kosullari/"];
+export const PAGES = ["/", "/takvim/", "/gecerlilik-suresi/", "/kadro-puani/", "/asgari-puanlar/", "/rehber/", "/sss/", "/hakkinda/", "/iletisim/",
+  "/gizlilik-politikasi/", "/cerez-politikasi/", "/kullanim-kosullari/"];
 
 /** Paylaşım görseli: kimlik ortadaki 630×630 karede (WhatsApp kare kırpar). Değişince dosya adındaki sürümü artır. */
 const OG_GORSEL = { url: `${KOK}/og-1.png`, width: 1200, height: 630, type: "image/png", alt: "Lisansüstü Yolu logosu: ALES rehberi" };

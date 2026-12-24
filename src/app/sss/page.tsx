@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { ALES } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Sık sorulan sorular – Lisansüstü Yolu", "Lisansüstü Yolu'nun nasıl çalıştığı, bilgilerin kaynağı ve gizlilik hakkında sık sorulan sorular.", "/sss/");
+export const metadata = pageMeta("ALES sık sorulan sorular – Lisansüstü Yolu", "ALES geçerlilik süresi, yüksek lisans ve araştırma görevlisi için gereken puan, yaş sınırı, soru sayısı ve netten puan hesabı: resmî kaynaklı yanıtlar.", "/sss/");
 
-/**
- * SSS iskeleti (Faz 0): yalnızca sitenin kendisiyle ilgili sorular. ALES'le ilgili sorular (geçerlilik süresi, asgari puanlar,
- * puan hesabı) belgeler okunup doğrulandıktan sonra kaynağıyla birlikte eklenir.
- */
+/** Sorular: ALES ile ilgili olanlar kılavuz ve yönetmelikten (kaynak yanıtın içinde), sonrakiler sitenin kendisiyle ilgili. */
+const s = ALES.sinav, lu = ALES.lisansustuKilavuz, oe = ALES.ogretimElemani;
 const SORULAR: { s: string; c: string }[] = [
+  { s: "ALES sonucu kaç yıl geçerli?", c: `Sonuçların açıklandığı tarihten itibaren ${s.gecerlilikYil} yıl (ÖSYM kılavuzu md. 1.5, yönetmelik md. 5). Süre sınav gününden değil sonuç gününden başlar.` },
+  { s: "Yüksek lisans için kaç ALES gerekir?", c: `ÖSYM 2026-ALES kılavuzu md. 1.7'ye göre programın puan türünde en az ${lu.yuksekLisansVeDoktora}; lisans diplomasıyla doktora için en az ${lu.lisanslaDoktora}. Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak.` },
+  { s: "Araştırma görevlisi olmak için kaç ALES gerekir?", c: `Alanındaki puan türünde en az ${oe.md6.alesEnAz} ve merkezi yabancı dil sınavından en az ${oe.md6.yabanciDilEnAz} (yönetmelik md. 6). Senatolar daha yüksek puan isteyebilir.` },
+  { s: "Araştırma görevlisi için yaş sınırı var mı?", c: "Yönetmeliğin asıl metnindeki 35 yaş sınırı 3 Ekim 2019 tarihli değişiklikle kaldırıldı. Devlet üniversitelerinde tezli yüksek lisans, doktora ya da sanatta yeterlik öğrencisi olma şartı sürüyor." },
+  { s: "ALES'te kaç soru var, süre ne kadar?", c: `${s.testler.sayisal} sayısal ve ${s.testler.sozel} sözel soru; cevaplama süresi ${s.sureDakika} dakika, sınav saat ${s.baslangicSaati}'te başlar (2026 kılavuzu).` },
+  { s: "Netlerimle ALES puanımı hesaplayabilir miyim?", c: "Kesin olarak hayır. Puan, oturumdaki adayların ham puan ortalaması ve standart sapmasına göre hesaplanır; bu sayılar kılavuzda ve sonuçlarda yer almaz. Bu sitede yalnızca neti (doğru − yanlış ÷ 4) hesaplıyoruz." },
+  { s: "Doktora yaptım, kadro başvurusunda ALES gerekir mi?", c: `Hayır. Doktora, sanatta yeterlik ya da tıpta, diş hekimliğinde, eczacılıkta, veteriner hekimlikte uzmanlık tamamlayanlarda merkezi sınav şartı aranmaz ve değerlendirmede ALES puanı ${oe.md6.muafiyetteAlesKabul} sayılır (yönetmelik md. 6, 14).` },
   { s: "Lisansüstü Yolu resmî bir site mi?", c: "Hayır. ÖSYM, YÖK veya herhangi bir üniversiteyle bağı olmayan bağımsız bir rehberdir. Sınav ve başvuru işlemleri yalnızca ilgili kurumların resmî sistemlerinden yapılır." },
-  { s: "Bilgiler nereden alınıyor?", c: "ÖSYM'nin ALES kılavuzları ve sayısal bilgi belgeleri ile Resmî Gazete'de yayımlanan yönetmeliklerden. Her bölümde dayandığı belgenin adı ve tarihi yazılır." },
-  { s: "Girdiğim bilgiler bir yere gönderiliyor mu?", c: "Hayır. Üyelik yoktur; girdiğin değerler yalnızca tarayıcının yerel depolamasında, bu cihazda saklanır." },
-  { s: "Site ücretli mi?", c: "Hayır, ücretsizdir. Giderler sayfalardaki reklamlarla karşılanır; reklam çerezleri yalnızca onay verirsen çalışır." },
+  { s: "Girdiğim bilgiler bir yere gönderiliyor mu?", c: "Hayır. Üyelik yoktur; hesaplayıcılara yazdığın değerler yalnızca tarayıcında işlenir, sunucuya gönderilmez." },
   { s: "Bir hata gördüm, nasıl bildiririm?", c: "Sayfanın adresini, gördüğün bilgiyi ve doğrusunun geçtiği resmî belgeyi İletişim sayfasındaki adrese yaz." },
 ];
 
