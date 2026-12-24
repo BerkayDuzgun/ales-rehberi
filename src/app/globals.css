@@ -29,6 +29,8 @@
 }
 @layer base {
   body { background: var(--zemin); color: var(--metin); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  /* tablolar TabloKutusu içinde yatay kayar: hücreler harf harf kırılmasın (body anywhere min-content genişliğini sıfırlıyordu) */
+  table { overflow-wrap: normal; }
   h1, h2, h3 { font-family: var(--font-serif); text-wrap: balance; font-variation-settings: "opsz" 72; line-height: 1.15; }
   button, select, summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .45; }
