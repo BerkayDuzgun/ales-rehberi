@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 /* Lisansüstü Yolu: kâğıt zemin, dergi düzeni. Marka mürdüm, vurgu hardal; ince çizgiler, gölge yok, köşe 2px.
-   Başlıklar Fraunces (serif), gövde Public Sans; sayılar her yerde tabular-nums.
-   Kontrast (açık): metin 15,9:1, soluk 6,6:1, mürdüm 11,3:1, hardal-metin 5,9:1 (zemin #FAF7F2 üstünde).
-   Kontrast (koyu): metin 15,2:1, soluk 8,0:1, mürdüm 9,4:1, hardal 9,1:1 (zemin #17121A üstünde). */
+   Kontrast (açık, #FAF7F2 üstünde): metin 16,0:1, soluk 6,8:1, mürdüm 10,6:1, hardal-metin 5,9:1, hardal 4,6:1.
+   Kontrast (koyu, #17121A üstünde): metin 16,0:1, soluk 8,7:1, mürdüm 10,4:1, hardal 9,3:1. */
 :root {
   --zemin: #faf7f2; --kart: #fffdf9; --metin: #1f1a24; --soluk: #5c5461; --cizgi: #e4dccf; --cizgi-alan: #8a7f8f;
   --marka: #5b2167; --marka-zemin: #f3eaf4; --marka-koyu: #3f1448;
