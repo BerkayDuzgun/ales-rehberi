@@ -80,4 +80,6 @@
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 a:active, button:active { opacity: .75; }
 html[data-onay] [data-cerez-bandi] { display: none; }
+/* Bant görünürken sayfanın sonu bandın altında kalmasın (yalnız alta boşluk: üstteki içerik kaymaz) */
+html:not([data-onay]) body:has([data-cerez-bandi]) { padding-bottom: 5rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

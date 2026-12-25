@@ -42,11 +42,11 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
   const nihaiBaraj = d.nihaiBaraj ?? veri.nihaiBaraj;
 
   // Asgari şart denetimleri: yalnızca girilen değerler için
-  const denetim: { ad: string; tamam: boolean | null }[] = [];
-  if (puan.ales !== null && !Number.isNaN(puan.ales) && !(muaf && kat !== "oncelikliDoktora")) denetim.push({ ad: `ALES en az ${veri.alesEnAz}`, tamam: puan.ales >= veri.alesEnAz });
+  const denetim: { ad: string; tamam: boolean | null; basvuru?: boolean }[] = [];
+  if (puan.ales !== null && !Number.isNaN(puan.ales) && !(muaf && kat !== "oncelikliDoktora")) denetim.push({ ad: `ALES en az ${veri.alesEnAz}`, tamam: puan.ales >= veri.alesEnAz, basvuru: true });
   if ("dil" in d.on || "dil" in d.nihai) {
     const esik = kat === "dil" ? veri.dilKadroDilEnAz : veri.dilEnAz;
-    if (puan.dil !== null && !Number.isNaN(puan.dil)) denetim.push({ ad: `Yabancı dil en az ${esik}`, tamam: puan.dil >= esik });
+    if (puan.dil !== null && !Number.isNaN(puan.dil)) denetim.push({ ad: `Yabancı dil en az ${esik}`, tamam: puan.dil >= esik, basvuru: true });
   }
   if (kat === "oncelikliDoktora" && puan.yazili !== null && !Number.isNaN(puan.yazili)) denetim.push({ ad: `Yazılı sınav en az ${d.yaziliBaraj}`, tamam: puan.yazili >= d.yaziliBaraj! });
   if (nihai !== null) denetim.push({ ad: `Nihai değerlendirme en az ${nihaiBaraj}`, tamam: nihai >= nihaiBaraj });
@@ -86,18 +86,20 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
         ))}
       </div>
 
-      <div aria-live="polite" className="mt-6 grid gap-4 border-t border-cizgi pt-4 sm:grid-cols-2">
+      {denetim.length > 0 && (
+        <ul className="mt-6 space-y-1" aria-label="Asgari şartlar">
+          {denetim.map((x) => <li key={x.ad} className="flex gap-2"><span aria-hidden className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "✓" : "✗"}</span><span>{x.ad}: <strong className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "karşılanıyor" : "karşılanmıyor"}</strong></span></li>)}
+        </ul>
+      )}
+      {/* Başvuru şartı (ALES, yabancı dil) ile değerlendirme barajı (yazılı, nihai) ayrı söylenir */}
+      {denetim.some((x) => x.tamam === false && x.basvuru) ? <p className="mt-2 font-semibold text-uyari" data-karar>Asgari başvuru şartı karşılanmıyor: bu puanlarla bu kadroya başvuramazsın.</p>
+        : denetim.some((x) => x.tamam === false) && <p className="mt-2 font-semibold text-uyari" data-karar>Baraj karşılanmıyor: bu puanlarla bu kadroda başarılı sayılmazsın.</p>}
+      <div aria-live="polite" className="mt-4 grid gap-4 border-t border-cizgi pt-4 sm:grid-cols-2">
         <Sonuc ad="Ön değerlendirme" deger={on} formul={formul(d.on)}
           not={on === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : `Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
         <Sonuc ad="Nihai değerlendirme" deger={nihai} formul={formul(d.nihai)}
           not={nihai === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
       </div>
-      {denetim.length > 0 && (
-        <ul className="mt-4 space-y-1" aria-label="Asgari şartlar">
-          {denetim.map((x) => <li key={x.ad} className="flex gap-2"><span aria-hidden className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "✓" : "✗"}</span><span>{x.ad}: <strong className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "karşılanıyor" : "karşılanmıyor"}</strong></span></li>)}
-        </ul>
-      )}
-      {denetim.some((x) => x.tamam === false) && <p className="mt-2 font-semibold text-uyari">Karşılanmayan bir şart var: bu puanlarla bu kadroda başarılı sayılmazsın.</p>}
       {kat === "dil" && <p className="mt-3 text-sm text-soluk">Sözlü sınavdan {veri.sozluBaraj} altı alanlar nihai değerlendirmeye geçemez (md. 11/3).</p>}
       <p className="mt-3 text-sm text-soluk">Senatolar ALES ve yabancı dil için bu eşiklerin üstünde puan isteyebilir (md. 6/2); kesin şart ilanda yazar.</p>
     </div>
