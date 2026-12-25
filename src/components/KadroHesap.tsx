@@ -2,6 +2,7 @@
 import { useId, useState } from "react";
 import { sayiYaz } from "@/lib/bicim";
 import { agirlikli, puanOku, type Girdi } from "@/lib/hesap";
+import { DisBaglanti } from "@/components/DisBaglanti";
 
 export type Kategori = "diger" | "dil" | "myo" | "oncelikliDoktora";
 export interface KadroVeri {
@@ -78,8 +79,8 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
             <p id={`${id}-${g}-a`} className={`mt-1 text-sm ${hatali.includes(g) || (g === "lisans" && lisansKucuk) ? "font-semibold text-uyari" : "text-soluk"}`}>{hatali.includes(g) ? "0 ile 100 arasında bir sayı yaz." : g === "lisans" && lisansKucuk ? "Bu 4'lük ya da 5'lik not gibi görünüyor; 100'lük karşılığını yaz." : ACIKLAMA[g]}</p>
             {/* YÖK'ün resmî dönüşüm tabloları: değerler burada kopyalanmaz, yalnız kaynağa bağlanır */}
             {g === "lisans" && <p className="mt-1 text-sm text-soluk" data-donusum>YÖK&apos;ün resmî dönüşüm tabloları:{" "}
-              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf" rel="noopener">4&apos;lük → 100&apos;lük</a>,{" "}
-              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf" rel="noopener">5&apos;lik → 100&apos;lük</a> (PDF).</p>}
+              <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf" className="inline-flex min-h-11 items-center underline underline-offset-4">4&apos;lük → 100&apos;lük</DisBaglanti>,{" "}
+              <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf" className="inline-flex min-h-11 items-center underline underline-offset-4">5&apos;lik → 100&apos;lük</DisBaglanti> (PDF).</p>}
             {g === "ales" && kat !== "oncelikliDoktora" && (
               <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                 <input type="checkbox" className="size-4" checked={muaf} onChange={(e) => setMuaf(e.target.checked)} />

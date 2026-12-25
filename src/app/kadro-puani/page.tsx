@@ -6,6 +6,7 @@ import { Kaynak } from "@/components/Kaynak";
 import { Kirinti } from "@/components/Kirinti";
 import { KAYNAK, OE } from "@/lib/ales";
 import { pageMeta } from "@/lib/site";
+import { DisBaglanti } from "@/components/DisBaglanti";
 
 export const metadata = pageMeta("Arş. Gör. ve Öğr. Gör. puanı hesapla – Lisansüstü Yolu", "ALES, yabancı dil, lisans notu ve giriş sınavıyla ön ve nihai değerlendirme puanını yönetmelikteki oranlarla hesapla, asgari şartları gör.", "/kadro-puani/");
 
@@ -55,7 +56,7 @@ export default function Sayfa() {
       <AdSlot yer="icerik" />
       <Kaynak><ul>
         <li>{KAYNAK.yonetmelik}: RG 9.11.2018/30590, md. 6, 7, 10, 11, 12, 14, 15.</li>
-        <li>Not dönüşümü: YÖK, <a href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf" rel="noopener">4&apos;lük Sistemdeki Notların 100&apos;lük Sistemdeki Karşılıkları</a> ve <a href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf" rel="noopener">5&apos;lik sistem tablosu</a> (PDF; değerler bu sitede yer almaz).</li>
+        <li>Not dönüşümü: YÖK, <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf">4&apos;lük Sistemdeki Notların 100&apos;lük Sistemdeki Karşılıkları</DisBaglanti> ve <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf">5&apos;lik sistem tablosu</DisBaglanti> (PDF; değerler bu sitede yer almaz).</li>
         <li>Değişiklikler: RG 3.10.2019/30907 (md. 7), RG 6.3.2026/33188 (md. 15/3). Yönetmeliğin tam güncel (konsolide) metni bulunamadı; md. 15/2&apos;yi ekleyen değişiklik elimizde değil, başka değişiklik olup olmadığı doğrulanamadı.</li>
       </ul></Kaynak>
     </article>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE, pageMeta } from "@/lib/site";
+import { DisBaglanti } from "@/components/DisBaglanti";
 export const metadata = pageMeta("İletişim ve hata bildirimi – Lisansüstü Yolu", "Lisansüstü Yolu'nda gördüğün bir hatayı veya önerini bildir.", "/iletisim/");
 export default function Sayfa() {
   return <article className="yazi"><p className="ust">Hata bildirimi</p><h1>İletişim</h1>
@@ -16,5 +17,5 @@ export default function Sayfa() {
       <li>Doğru bilginin geçtiği resmî kaynak: belgenin adı, tarihi ve sayfası</li></ul>
     <p>Böylece bildirimi kaynakla doğrudan karşılaştırabiliriz. Bilgilerin nasıl hazırlandığını <Link href="/hakkinda/">Hakkında</Link> sayfasında anlatıyoruz.</p>
     <h2>Bize gönderme</h2>
-    <p>Sınav başvurusu, şifre, sonuç belgesi ve itiraz işlemleri için doğrudan <a href="https://www.osym.gov.tr">ÖSYM</a> ile, lisansüstü başvuru ve kabul işlemleri için ilgili üniversiteyle iletişime geçmelisin; bu konularda yardım edemeyiz. Bize T.C. kimlik numarası, ÖSYM şifresi veya sonuç belgesi gönderme.</p></article>;
+    <p>Sınav başvurusu, şifre, sonuç belgesi ve itiraz işlemleri için doğrudan <DisBaglanti href="https://www.osym.gov.tr">ÖSYM</DisBaglanti> ile, lisansüstü başvuru ve kabul işlemleri için ilgili üniversiteyle iletişime geçmelisin; bu konularda yardım edemeyiz. Bize T.C. kimlik numarası, ÖSYM şifresi veya sonuç belgesi gönderme.</p></article>;
 }
