@@ -76,6 +76,10 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
               aria-invalid={hatali.includes(g) || undefined} aria-describedby={`${id}-${g}-a`}
               onChange={(e) => setDeger({ ...deger, [g]: e.target.value })} />
             <p id={`${id}-${g}-a`} className={`mt-1 text-sm ${hatali.includes(g) || (g === "lisans" && lisansKucuk) ? "font-semibold text-uyari" : "text-soluk"}`}>{hatali.includes(g) ? "0 ile 100 arasında bir sayı yaz." : g === "lisans" && lisansKucuk ? "Bu 4'lük ya da 5'lik not gibi görünüyor; 100'lük karşılığını yaz." : ACIKLAMA[g]}</p>
+            {/* YÖK'ün resmî dönüşüm tabloları: değerler burada kopyalanmaz, yalnız kaynağa bağlanır */}
+            {g === "lisans" && <p className="mt-1 text-sm text-soluk" data-donusum>YÖK&apos;ün resmî dönüşüm tabloları:{" "}
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf" rel="noopener">4&apos;lük → 100&apos;lük</a>,{" "}
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf" rel="noopener">5&apos;lik → 100&apos;lük</a> (PDF).</p>}
             {g === "ales" && kat !== "oncelikliDoktora" && (
               <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                 <input type="checkbox" className="size-4" checked={muaf} onChange={(e) => setMuaf(e.target.checked)} />
@@ -96,9 +100,9 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
         : denetim.some((x) => x.tamam === false) && <p className="mt-2 font-semibold text-uyari" data-karar>Baraj karşılanmıyor: bu puanlarla bu kadroda başarılı sayılmazsın.</p>}
       <div aria-live="polite" className="mt-4 grid gap-4 border-t border-cizgi pt-4 sm:grid-cols-2">
         <Sonuc ad="Ön değerlendirme" deger={on} formul={formul(d.on)}
-          not={on === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : `Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
+          not={on === null && lisansKucuk && "lisans" in d.on ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : `Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
         <Sonuc ad="Nihai değerlendirme" deger={nihai} formul={formul(d.nihai)}
-          not={nihai === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
+          not={nihai === null && lisansKucuk && "lisans" in d.nihai ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
       </div>
       {kat === "dil" && <p className="mt-3 text-sm text-soluk">Sözlü sınavdan {veri.sozluBaraj} altı alanlar nihai değerlendirmeye geçemez (md. 11/3).</p>}
       <p className="mt-3 text-sm text-soluk">Senatolar ALES ve yabancı dil için bu eşiklerin üstünde puan isteyebilir (md. 6/2); kesin şart ilanda yazar.</p>

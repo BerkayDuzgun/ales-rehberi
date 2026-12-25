@@ -9,6 +9,8 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("Arş. Gör. ve Öğr. Gör. puanı hesapla – Lisansüstü Yolu", "ALES, yabancı dil, lisans notu ve giriş sınavıyla ön ve nihai değerlendirme puanını yönetmelikteki oranlarla hesapla, asgari şartları gör.", "/kadro-puani/");
 
+const HUCRE = "py-3 pr-3 max-sm:block max-sm:p-0 max-sm:pt-1.5";
+const Et = ({ children }: { children: string }) => <span className="block text-xs text-soluk sm:hidden">{children}</span>;
 const ETIKET: Record<string, string> = { ales: "ALES", dil: "Yabancı dil", lisans: "Lisans notu", giris: "Giriş sınavı", yazili: "Yazılı sınav" };
 
 export default function Sayfa() {
@@ -29,11 +31,12 @@ export default function Sayfa() {
       <KadroHesap veri={veri} />
       <h2 className="mt-10 mb-3 text-2xl font-semibold">Yönetmelikteki oranlar</h2>
       <TabloKutusu ad="Yönetmelikteki oranlar tablosu">
-        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-          <thead><tr className="border-b-2 border-metin text-soluk"><th scope="col" className="py-2 pr-3">Kadro</th><th scope="col" className="py-2 pr-3">Ön değerlendirme</th><th scope="col" className="py-2 pr-3">Nihai değerlendirme</th><th scope="col" className="py-2">Baraj</th></tr></thead>
+        {/* 640 px altında her satır bir kart: başlıklar gizlenir, hücre kendi etiketini gösterir (yana kaydırma yok) */}
+        <table className="w-full border-collapse text-left text-sm sm:min-w-[36rem]">
+          <thead className="max-sm:sr-only"><tr className="border-b-2 border-metin text-soluk"><th scope="col" className="py-2 pr-3">Kadro</th><th scope="col" className="py-2 pr-3">Ön değerlendirme</th><th scope="col" className="py-2 pr-3">Nihai değerlendirme</th><th scope="col" className="py-2">Baraj</th></tr></thead>
           <tbody>{satirlar.map(([ad, x, b]) => (
-            <tr key={ad} className="border-b border-cizgi align-top"><th scope="row" className="py-3 pr-3 font-semibold">{ad}</th>
-              <td className="py-3 pr-3">{yaz(x.on)}</td><td className="py-3 pr-3">{yaz(x.nihai)}</td><td className="rakam py-3">{b}</td></tr>))}</tbody>
+            <tr key={ad} className="border-b border-cizgi align-top max-sm:block max-sm:py-3"><th scope="row" className="py-3 pr-3 font-semibold max-sm:block max-sm:p-0 max-sm:text-base">{ad}</th>
+              <td className={HUCRE}><Et>Ön değerlendirme</Et>{yaz(x.on)}</td><td className={HUCRE}><Et>Nihai değerlendirme</Et>{yaz(x.nihai)}</td><td className={HUCRE}><Et>Baraj</Et><span className="rakam">{b}</span></td></tr>))}</tbody>
         </table>
       </TabloKutusu>
       <p className="mt-2 text-sm text-soluk">* Yönetmeliğin 2026 değişikliğine göre (RG 6.3.2026): yazılı sınava kontenjanın en fazla {d.oncelikliDoktora.onKat} katı aday çağrılır, yazılı sınavdan {d.oncelikliDoktora.yaziliBaraj} altı başarısız sayılır.</p>
@@ -52,6 +55,7 @@ export default function Sayfa() {
       <AdSlot yer="icerik" />
       <Kaynak><ul>
         <li>{KAYNAK.yonetmelik}: RG 9.11.2018/30590, md. 6, 7, 10, 11, 12, 14, 15.</li>
+        <li>Not dönüşümü: YÖK, <a href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf" rel="noopener">4&apos;lük Sistemdeki Notların 100&apos;lük Sistemdeki Karşılıkları</a> ve <a href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf" rel="noopener">5&apos;lik sistem tablosu</a> (PDF; değerler bu sitede yer almaz).</li>
         <li>Değişiklikler: RG 3.10.2019/30907 (md. 7), RG 6.3.2026/33188 (md. 15/3). Yönetmeliğin tam güncel (konsolide) metni bulunamadı; md. 15/2&apos;yi ekleyen değişiklik elimizde değil, başka değişiklik olup olmadığı doğrulanamadı.</li>
       </ul></Kaynak>
     </article>
