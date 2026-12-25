@@ -35,9 +35,9 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
   const girdiler = [...new Set([...Object.keys(d.on), ...Object.keys(d.nihai)])] as Girdi[];
   const puan = Object.fromEntries(girdiler.map((g) => [g, g === "ales" && muaf && kat !== "oncelikliDoktora" ? veri.muafiyetAles : puanOku(deger[g] ?? "")])) as Record<Girdi, number | null>;
   const hatali = girdiler.filter((g) => Number.isNaN(puan[g]));
-  // 100'lük alana 4'lük/5'lik not yazılmış olabilir: hesaplanır ama uyarılır
+  // 100'lük alana 4'lük/5'lik not yazılmış olabilir: uyarılır ve 100'lük karşılığı yazılana dek puan hesaplanmaz
   const lisansKucuk = puan.lisans != null && !Number.isNaN(puan.lisans) && puan.lisans > 0 && puan.lisans <= 5;
-  const temiz = Object.fromEntries(girdiler.map((g) => [g, Number.isNaN(puan[g]) ? null : puan[g]]));
+  const temiz = Object.fromEntries(girdiler.map((g) => [g, Number.isNaN(puan[g]) || (g === "lisans" && lisansKucuk) ? null : puan[g]]));
   const on = agirlikli(d.on, temiz), nihai = agirlikli(d.nihai, temiz);
   const nihaiBaraj = d.nihaiBaraj ?? veri.nihaiBaraj;
 
@@ -88,15 +88,16 @@ export function KadroHesap({ veri }: { veri: KadroVeri }) {
 
       <div aria-live="polite" className="mt-6 grid gap-4 border-t border-cizgi pt-4 sm:grid-cols-2">
         <Sonuc ad="Ön değerlendirme" deger={on} formul={formul(d.on)}
-          not={`Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
+          not={on === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : `Sıralama içindir, barajı yok: ilan edilen kadronun ${d.onKat ?? veri.onKat} katına kadar aday sınava çağrılır.`} />
         <Sonuc ad="Nihai değerlendirme" deger={nihai} formul={formul(d.nihai)}
-          not={nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
+          not={nihai === null && lisansKucuk ? "Lisans notunun 100'lük karşılığını yazınca hesaplanır." : nihai === null && hatali.length ? "Hatalı alanları düzeltince hesaplanır." : nihai === null ? `${ETIKET[kat === "oncelikliDoktora" ? "yazili" : "giris"]} dahil bütün alanları doldurunca hesaplanır.` : `${nihaiBaraj} altı başarısız sayılır.`} />
       </div>
       {denetim.length > 0 && (
         <ul className="mt-4 space-y-1" aria-label="Asgari şartlar">
           {denetim.map((x) => <li key={x.ad} className="flex gap-2"><span aria-hidden className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "✓" : "✗"}</span><span>{x.ad}: <strong className={x.tamam ? "text-basari" : "text-uyari"}>{x.tamam ? "karşılanıyor" : "karşılanmıyor"}</strong></span></li>)}
         </ul>
       )}
+      {denetim.some((x) => x.tamam === false) && <p className="mt-2 font-semibold text-uyari">Karşılanmayan bir şart var: bu puanlarla bu kadroda başarılı sayılmazsın.</p>}
       {kat === "dil" && <p className="mt-3 text-sm text-soluk">Sözlü sınavdan {veri.sozluBaraj} altı alanlar nihai değerlendirmeye geçemez (md. 11/3).</p>}
       <p className="mt-3 text-sm text-soluk">Senatolar ALES ve yabancı dil için bu eşiklerin üstünde puan isteyebilir (md. 6/2); kesin şart ilanda yazar.</p>
     </div>

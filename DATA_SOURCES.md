@@ -26,7 +26,7 @@ Okunma tarihi: 24.12.2026. Özetler `scripts/validate_data.py` her çalıştığ
   Başka değişiklik olup olmadığı **doğrulanamadı** (`ogretimElemani.eksikDegisiklik`).
 
 ### 2027 sınav takvimi
-`osym_sinav_takvimi_20261224.htm`: https://www.osym.gov.tr/Sayfa/SinavTakvimi sayfası, koordinatör 24.12.2026'da tek istekle kaydetti
+`osym_sinav_takvimi_20261224.htm`: https://www.osym.gov.tr/TR,8797/takvim.html sayfası, koordinatör 24.12.2026'da tek istekle kaydetti
 (adı koordinatör kopyasında `.html`; git satır sonu kuralı `*.htm` için kapalı olduğundan `.htm` uzantısıyla saklanır, içerik aynı; SHA-256 `451323b7817a376acd8478464bca4a927543cce9ab1db1a188d937282e8e78db`). Her 2027-ALES oturumu sayfada iki ayrı tabloda geçer;
 ayrıştırıcı ikisini de okur ve birebir aynı olmasını şart koşar.
 

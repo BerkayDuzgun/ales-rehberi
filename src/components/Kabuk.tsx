@@ -1,11 +1,15 @@
 "use client";
-import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { MENU, REKLAM } from "@/lib/site";
 import { useOnay, yaz } from "@/lib/store";
 import { BrandLogo } from "./BrandLogo";
+
+/** Ay ve güneş simgeleri (lucide çizimleri, satır içi: tek kullanım için kütüphane yüklenmez) */
+const SVG = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+const Moon = ({ className }: { className: string }) => <svg {...SVG} className={className}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>;
+const Sun = ({ className }: { className: string }) => <svg {...SVG} className={className}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>;
 
 const abonesiz = () => () => {};
 const useHazir = () => useSyncExternalStore(abonesiz, () => true, () => false);
@@ -35,7 +39,7 @@ export function UstCubuk() {
       <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 pt-3">
         <Link href="/" className="mr-auto flex min-h-12 items-center" aria-label="Lisansüstü Yolu ALES ana sayfa"><BrandLogo dekoratif /></Link>
         <button className="btn px-0 text-soluk hover:text-metin" onClick={temaDegistir} aria-label="Açık veya koyu görünüme geç" aria-pressed={koyu ?? undefined}>
-          <Moon size={20} className="ikon-acik" /><Sun size={20} className="ikon-koyu" /></button>
+          <Moon className="ikon-acik" /><Sun className="ikon-koyu" /></button>
       </div>
       <div className="cift-cizgi mx-auto max-w-5xl px-4">
         <nav ref={menu} aria-label="Ana menü" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none] max-md:pr-12 max-md:[mask-image:linear-gradient(to_right,#000_82%,transparent)]">

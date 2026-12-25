@@ -2,7 +2,9 @@ import { TabloKutusu } from "@/components/TabloKutusu";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { Kaynak } from "@/components/Kaynak";
+import { JsonLd } from "@/components/JsonLd";
 import { Kirinti } from "@/components/Kirinti";
+import { TakvimSiradaki } from "@/components/TakvimSiradaki";
 import { ALES, KAYNAK, OTURUM_2026, OTURUM_2027, type Oturum } from "@/lib/ales";
 import { aralikYaz, tarihYaz } from "@/lib/bicim";
 import { pageMeta } from "@/lib/site";
@@ -40,10 +42,13 @@ export default function Sayfa() {
   const s = ALES.sinav, fark = ALES.kilavuzFarklari[0];
   return (
     <article className="mx-auto max-w-4xl px-4 py-8">
+      {/* Event: yalnız ad, tarih ve düzenleyen (ÖSYM); yer ve saat takvimde yok */}
+      <JsonLd veri={{ "@context": "https://schema.org", "@graph": Object.entries(OTURUM_2027).map(([ad, o]) => ({ "@type": "Event", name: `2027-${ad}`, startDate: o.sinavTarihi, organizer: { "@type": "Organization", name: "ÖSYM", url: "https://www.osym.gov.tr" } })) }} />
       <Kirinti yol={[["Takvim", "/takvim/"]]} />
       <p className="ust">Sınav takvimi</p>
       <h1 className="mt-2 mb-4 text-4xl font-semibold">ALES 2027 sınav takvimi</h1>
       <p className="max-w-2xl text-lg text-soluk">ÖSYM 2027&apos;de ALES&apos;i üç kez yapacak. Tarihler ÖSYM&apos;nin sınav takviminden alındı; kılavuz yayımlanınca değişebilir, başvurmadan önce ÖSYM duyurusuna bak.</p>
+      <TakvimSiradaki />
       <h2 className="mt-8 mb-3 text-2xl font-semibold">2027 oturumları</h2>
       <Tablo baslik="2027 ALES oturumları" oturumlar={OTURUM_2027} sonuc />
       <ul className="mt-4 list-disc space-y-1 pl-5">

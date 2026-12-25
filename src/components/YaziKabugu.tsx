@@ -16,7 +16,7 @@ export function YaziKabugu({ slug, children, kaynak }: { slug: string; children:
     <article className="yazi">
       <Kirinti yol={[["Rehber", "/rehber/"], [y.baslik, adres]]} />
       <JsonLd veri={{ "@context": "https://schema.org", "@type": "Article", headline: y.baslik, description: y.ozet, inLanguage: "tr", datePublished: y.tarih, dateModified: y.tarih,
-        mainEntityOfPage: KOK + adres, author: { "@type": "Organization", name: SITE.name, url: `${KOK}/` }, publisher: { "@id": `${KOK}/#kurum` } }} />
+        mainEntityOfPage: KOK + adres, url: KOK + adres, author: { "@type": "Organization", "@id": `${KOK}/#kurum`, name: SITE.name, url: `${KOK}/` }, publisher: { "@type": "Organization", "@id": `${KOK}/#kurum`, name: SITE.name, url: `${KOK}/`, logo: `${KOK}/simge/512.png` } }} />
       <p className="ust">Rehber</p>
       <h1>{y.baslik}</h1>
       <p className="-mt-2 text-lg text-soluk">{y.ozet}</p>

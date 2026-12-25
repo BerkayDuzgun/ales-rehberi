@@ -234,7 +234,7 @@ def takvim() -> dict:
             dur(f"takvim {etiket}: tablo A {a_}, tablo B {b_}")
         sinav, b0, b1, gec, sonuc = a_[0]
         oturumlar[f"ALES/{no}"] = {"sinavTarihi": iso(sinav), "sonucTarihi": iso(sonuc), "basvuru": {"baslangic": iso(b0), "bitis": iso(b1)}, "gecBasvuruGunu": iso(gec)}
-    return {"kaynak": "https://www.osym.gov.tr/Sayfa/SinavTakvimi", "dosya": p.name, "sha256": sha(p), "okundu": "2026-12-24", "oturumlar": oturumlar}
+    return {"kaynak": "https://www.osym.gov.tr/TR,8797/takvim.html", "dosya": p.name, "sha256": sha(p), "okundu": "2026-12-24", "oturumlar": oturumlar}
 
 
 def main() -> None:

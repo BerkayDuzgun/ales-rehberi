@@ -26,7 +26,7 @@ export default function Sayfa() {
           <li>ALES&apos;ten programın puan türünde en az <strong>{LU.yuksekLisansVeDoktora}</strong>, lisans diplomasıyla doktorada en az <strong>{LU.lisanslaDoktora}</strong> gerekir; senatolar daha yüksek puan isteyebilir, tezsiz yüksek lisansta ALES istemeyebilir ya da daha düşük puan belirleyebilir (kılavuz md. 1.7). Bütün durumlar için <Link href="/asgari-puanlar/">asgari puanlar</Link> sayfasına bak.</li>
           <li>Hangi puan türünün (sayısal, sözel, eşit ağırlık) geçerli olduğunu program belirler: <Link href="/rehber/ales-puan-turleri/">ALES puan türleri</Link> yazısı.</li>
         </ul>
-        <p>Lisansüstü Eğitim ve Öğretim Yönetmeliği&apos;nin güncel metni elimizde olmadığından başvuru puanına ilişkin yönetmelik ayrıntılarını burada vermiyoruz; ilan ve kılavuz esas alınır.</p>
+        <p>Bu sayfadaki kurallar ÖSYM&apos;nin ALES kılavuzuna (md. 1.7) dayanır. Programın kabul koşullarını, oranları ve ek şartları üniversitenin ilanı belirler; başvurmadan önce ilanı oku.</p>
       </div>
       <AdSlot yer="icerik" />
       <Kaynak><ul><li>{KAYNAK.kilavuz}, md. 1.7.</li></ul></Kaynak>

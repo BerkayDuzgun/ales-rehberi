@@ -5,3 +5,4 @@ lisansustu_yonetmelik_konsolide.pdf <- https://www.mevzuat.gov.tr/MevzuatMetin/y
 ogretim_elemani_yonetmelik_2018.htm <- https://resmigazete.gov.tr/eskiler/2018/11/20181109-3.htm
 ogretim_elemani_degisiklik_2019.htm <- https://resmigazete.gov.tr/eskiler/2019/10/20191003-2.htm
 ogretim_elemani_degisiklik_2026.htm <- https://resmigazete.gov.tr/eskiler/2026/03/20260306-4.htm
+osym_sinav_takvimi_20261224.htm <- https://www.osym.gov.tr/TR,8797/takvim.html (ÖSYM sınav takvimi; koordinatör 24.12.2026'da kaydetti)

@@ -230,7 +230,7 @@
   "oncelikliAlanSozluBaraj": 70
  },
  "takvim2027": {
-  "kaynak": "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+  "kaynak": "https://www.osym.gov.tr/TR,8797/takvim.html",
   "dosya": "osym_sinav_takvimi_20261224.htm",
   "sha256": "451323b7817a376acd8478464bca4a927543cce9ab1db1a188d937282e8e78db",
   "okundu": "2026-12-24",
