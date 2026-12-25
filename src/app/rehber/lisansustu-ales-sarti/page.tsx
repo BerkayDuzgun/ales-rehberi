@@ -10,8 +10,8 @@ export default function Sayfa() {
   return (
     <YaziKabugu slug={SLUG} kaynak={<ul>
       <li>{KAYNAK.kilavuz}, md. 1.1, 1.7, 1.8 ve 1.9 (üç oturumun kılavuzunda aynı).</li>
-      <li>Lisansüstü Eğitim ve Öğretim Yönetmeliği ile karşılaştırma henüz yapılmadı; bu yazı kılavuza dayanır.</li></ul>}>
-      <p className="kagit border-l-4! border-l-vurgu! px-4 py-3">Bu yazıdaki puanlar ÖSYM 2026-ALES kılavuzu md. 1.7&apos;ye göre en düşük sınırlardır. <strong>Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak.</strong></p>
+      <li>{KAYNAK.luYonetmelik} md. 5, 16 ve 25: bu yazıdaki eşikler kılavuzla birebir aynı.</li></ul>}>
+      <p className="kagit border-l-4! border-l-vurgu! px-4 py-3">Bu yazıdaki puanlar ÖSYM 2026-ALES kılavuzu md. 1.7 ve Lisansüstü Eğitim ve Öğretim Yönetmeliği md. 5, 16, 25&apos;e göre en düşük sınırlardır. <strong>Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak.</strong></p>
 
       <h2>Temel kural: 55 ve 80</h2>
       <p>Senatoların ALES istemediği tezsiz yüksek lisans programları dışında lisansüstü programlara öğrenci seçiminde ALES sonuçları kullanılır. Aday, başvurduğu programın puan türünde:</p>

@@ -5,6 +5,7 @@ Girdi (data/raw/, koordinatör indirdi; adresler KAYNAKLAR.txt):
   ogretim_elemani_yonetmelik_2018.htm      Resmî Gazete 9.11.2018/30590 asıl metin
   ogretim_elemani_degisiklik_2019.htm      Resmî Gazete 3.10.2019/30907 değişiklik (md. 7)
   ogretim_elemani_degisiklik_2026.htm      Resmî Gazete 6.3.2026/33188 değişiklik (md. 15/3)
+  lisansustu_yonetmelik_konsolide.pdf      Lisansüstü Eğitim ve Öğretim Yönetmeliği, mevzuat.gov.tr konsolide metin (md. 5, 16, 25)
 
 Her değer belgedeki cümleden düzenli ifadeyle okunur; cümle bulunamazsa betik durur (değer uydurulmaz).
 Çalıştırma: py -3 -I scripts/parse_and_build.py
@@ -206,6 +207,62 @@ def yonetmelik() -> dict:
     }
 
 
+LU_YONETMELIK = "lisansustu_yonetmelik_konsolide.pdf"
+
+
+def lu_maddeler(t: str) -> dict[int, str]:
+    """Konsolide metni maddelere böler: {madde no: madde metni} (sade biçimde)."""
+    t = sade(t)
+    parca = re.split(r"(?=MADDE (\d+) - )", t)
+    m: dict[int, str] = {}
+    for x in parca:
+        g = re.match(r"MADDE (\d+) - ", x)
+        if g and int(g.group(1)) not in m:
+            m[int(g.group(1))] = x
+    for n in (5, 15, 16, 25):
+        if n not in m:
+            dur(f"lisansüstü yönetmelik: madde {n} bulunamadı")
+    return m
+
+
+def lisansustu_yonetmelik() -> dict:
+    """Lisansüstü Eğitim ve Öğretim Yönetmeliği (konsolide, mevzuat.gov.tr 7.5.21510) md. 5, 16, 25 eşikleri.
+    Her eşik ilgili maddenin cümlesinden okunur; validate_data.py aynı değerleri başka bir PDF okuyucusuyla yeniden okur."""
+    p = HAM / LU_YONETMELIK
+    if not p.exists():
+        dur(f"{p.name} yok (KAYNAKLAR.txt)")
+    m = lu_maddeler(pdf_metin(p))
+    m5, m16, m25 = m[5], m[16], m[25]
+    sayi = lambda d, x, ad: int(tek(d, x, ad).group(1))
+    v = {
+        "dosya": p.name, "sha256": sha(p),
+        "yuksekLisansAlesEnAz": sayi(r"lisans diplomasına ve başvurduğu programın puan türünde (\d+) puandan az olmamak üzere senato", m5, "md. 5/1"),
+        "uzmanlikMezunuSenatoAraligi": [int(x) for x in tek(r"(\d+)'ten düşük (\d+)'ten fazla olmamak üzere", m5, "md. 5/5-a").groups()],
+        "agirlikEnAzYuzde": {
+            "yuksekLisans": sayi(r"ALES puanının ?%(\d+)'den az olmamak koşuluyla", m5, "md. 5/3"),
+            "doktora": sayi(r"\(3\) ALES puanının ?% ?(\d+)'den az olmamak koşuluyla", m16, "md. 16/3"),
+            "sanattaYeterlik": sayi(r"\(4\) ALES puanının ?%(\d+)'den az olmamak koşuluyla", m25, "md. 25/4"),
+        },
+        "doktoraYuksekLisanslaAlesEnAz": sayi(r"Tezli yüksek lisans diplomasına sahip olmaları ve ALES'ten başvurduğu programın puan türünde (\d+) puandan", m16, "md. 16/1-a"),
+        "doktoraLisanslaGnoEnAz4luk": sayi(r"Lisans derecesiyle doktora programına başvuranların lisans mezuniyet not ortalamalarının 4 üzerinden en az (\d+) veya muadili", m16, "md. 16/1-c GNO"),
+        "doktoraLisanslaAlesEnAz": sayi(r"en az \d+ veya muadili bir puan olması ve ALES'ten başvurduğu programın puan türünde (\d+) puandan", m16, "md. 16/1-c ALES"),
+        "doktoraYabanciDilEnAz": sayi(r"\(5\) Doktora programına öğrenci kabulünde anadilleri dışında .*? sınavlarından en az (\d+) puan", m16, "md. 16/5"),
+        "temelTipDoktora": {
+            "tusTemelTip": sayi(r"lisans diplomasına ve (\d+) puandan az olmamak koşuluyla ilgili senato kararı ile belirlenecek Tıpta Uzmanlık", m16, "md. 16/6 TUS"),
+            "alesSayisal": sayi(r"temel tıp puanına veya ALES'in sayısal puan türünde (\d+) puandan", m16, "md. 16/6 ALES"),
+        },
+        "sanattaYeterlikSozel": {
+            "yuksekLisansla": sayi(r"yüksek lisans derecesiyle başvuran adayların ALES sözel puan türünde en az (\d+) puandan", m25, "md. 25/1 YL"),
+            "lisansla": sayi(r"lisans derecesiyle başvuran adayların ise ALES sözel puan türünde en az (\d+) puandan", m25, "md. 25/1 lisans"),
+        },
+        "sanattaYeterlikLisanslaGnoEnAz4luk": sayi(r"sanatta yeterlik programına başvuranların lisans mezuniyet not ortalamalarının 4 üzerinden en az (\d+) veya muadili", m25, "md. 25/2"),
+        # md. 16/7 (Ek: RG 6/3/2026-33188): öncelikli alanlarda doktora öğrencisi seçimi Öğretim Elemanı Atama Yönetmeliğine göre
+        "oncelikliAlanDoktora": bool(tek(r"\(7\) \(Ek:RG-6/3/2026-33188\) Yükseköğretim Kurulu tarafından belirlenen yükseköğretim kurumlarının Yükseköğretim Kurulunca tespit edilen öncelikli alanlarındaki doktora programlarına", m16, "md. 16/7")),
+        "degisiklikler": {str(n): sorted(set(re.findall(r"RG-(\d{1,2}/\d{1,2}/\d{4}-\d+)", m[n]))) for n in (5, 15, 16, 25)},
+    }
+    return v
+
+
 def takvim() -> dict:
     """ÖSYM sınav takvimi sayfası (koordinatör 24.12.2026'da tek istekle kaydetti). Her 2027-ALES oturumu sayfada iki ayrı
     tabloda geçer: (A) etiket, -, başvuru, başvuru, geç, geç, sınav, -, sonuç; (B) etiket, sınav, başvuru, başvuru, geç, geç, sonuç.
@@ -253,6 +310,22 @@ def main() -> None:
                     if v != k[i]["oturumlar"][ad][alan]:
                         degisiklikler.append({"oturum": ad, "alan": alan, "kilavuz": k[j]["dosya"], "deger": v, "esas": k[i]["oturumlar"][ad][alan]})
     lu = k[0]["lu"]
+    # Kılavuz md. 1.7 ile yönetmelik md. 5, 16, 25 birebir tutmalı; tutmazsa yayımlanmaz
+    luy = lisansustu_yonetmelik()
+    es = [
+        ("YL ALES", int(lu["lisansustu"]), luy["yuksekLisansAlesEnAz"]),
+        ("doktora (YL ile) ALES", int(lu["lisansustu"]), luy["doktoraYuksekLisanslaAlesEnAz"]),
+        ("lisansla doktora ALES", int(lu["lisansla_doktora"]), luy["doktoraLisanslaAlesEnAz"]),
+        ("ALES ağırlığı YL", int(lu["ales_agirlik_en_az"]), luy["agirlikEnAzYuzde"]["yuksekLisans"]),
+        ("ALES ağırlığı doktora", int(lu["ales_agirlik_en_az"]), luy["agirlikEnAzYuzde"]["doktora"]),
+        ("ALES ağırlığı sanatta yeterlik", int(lu["ales_agirlik_en_az"]), luy["agirlikEnAzYuzde"]["sanattaYeterlik"]),
+        ("uzmanlık mezunu aralığı", [int(x) for x in lu["uzmanlik_mezunu"]], luy["uzmanlikMezunuSenatoAraligi"]),
+        ("sanatta yeterlik sözel", [int(x) for x in lu["sanatta_yeterlik"]], [luy["sanattaYeterlikSozel"]["yuksekLisansla"], luy["sanattaYeterlikSozel"]["lisansla"]]),
+        ("temel tıp", [int(x) for x in lu["temel_tip"]], [luy["temelTipDoktora"]["tusTemelTip"], luy["temelTipDoktora"]["alesSayisal"]]),
+    ]
+    for ad, kil, yon in es:
+        if kil != yon:
+            dur(f"kılavuz md. 1.7 ile lisansüstü yönetmeliği farklı: {ad}: kılavuz {kil}, yönetmelik {yon}")
     veri = {
         "surum": 1,
         "kaynaklar": [{"ad": f"2026-ALES/{i + 1} Başvuru Kılavuzu", "dosya": x["dosya"], "sha256": x["sha256"]} for i, x in enumerate(k)],
@@ -269,7 +342,7 @@ def main() -> None:
         "kilavuzFarklari": degisiklikler,
         "lisansustuKilavuz": {
             "kaynak": "2026-ALES Başvuru Kılavuzu md. 1.7",
-            "yonetmelikKarsilastirmasi": "bekliyor",
+            "yonetmelikKarsilastirmasi": "tutarli",
             "yuksekLisansVeDoktora": int(lu["lisansustu"]),
             "lisanslaDoktora": int(lu["lisansla_doktora"]),
             "alesAgirligiEnAzYuzde": int(lu["ales_agirlik_en_az"]),
@@ -277,6 +350,7 @@ def main() -> None:
             "sanattaYeterlikSozel": {"yuksekLisansla": int(lu["sanatta_yeterlik"][0]), "lisansla": int(lu["sanatta_yeterlik"][1])},
             "temelTipDoktora": {"tusTemelTip": int(lu["temel_tip"][0]), "alesSayisal": int(lu["temel_tip"][1])},
         },
+        "lisansustuYonetmelik": luy,
         "ogretimElemani": yonetmelik(),
         "takvim2027": takvim(),
     }

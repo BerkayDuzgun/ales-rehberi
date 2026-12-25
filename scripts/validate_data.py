@@ -74,7 +74,32 @@ lu = V["lisansustuKilavuz"]
 ok(lu["yuksekLisansVeDoktora"] < lu["lisanslaDoktora"] <= 100, "YL/doktora < lisansla doktora")
 ok(lu["uzmanlikMezunuSenatoAraligi"][0] < lu["uzmanlikMezunuSenatoAraligi"][1] <= 100, "uzmanlık aralığı")
 ok(lu["sanattaYeterlikSozel"]["yuksekLisansla"] < lu["sanattaYeterlikSozel"]["lisansla"], "sanatta yeterlik")
-ok(lu["yonetmelikKarsilastirmasi"] == "bekliyor", "lisansüstü yönetmelik karşılaştırması gelmeden 'bekliyor' kalmalı")
+ok(lu["yonetmelikKarsilastirmasi"] == "tutarli", "lisansüstü yönetmelik karşılaştırması 'tutarli' olmalı")
+
+# 6b. Lisansüstü yönetmeliği: ham PDF'in özeti ve eşiklerin ikinci okuması (pymupdf; derleme pdftotext kullanır)
+luy = V["lisansustuYonetmelik"]
+lp = KOK / "data" / "raw" / luy["dosya"]
+ok(lp.exists() and hashlib.sha256(lp.read_bytes()).hexdigest() == luy["sha256"], "lisansüstü yönetmelik PDF özeti")
+try:
+    import pymupdf  # type: ignore
+except ImportError:
+    pymupdf = None
+    print("uyarı: pymupdf yok, yönetmeliğin ikinci okuması atlandı")
+if pymupdf and lp.exists():
+    t = re.sub(r"\s+", " ", "".join(sf.get_text() for sf in pymupdf.open(lp)).replace("\u2019", "'").replace("\u2013", "-"))
+    md = {int(x.group(1)): x.group(0) for x in re.finditer(r"MADDE (\d+) - .*?(?= MADDE \d+ - |$)", t)}
+    def oku(n: int, desen: str) -> list[int]:
+        return [int(x) for x in re.findall(desen, md.get(n, ""))]
+    ok(oku(5, r"puan türünde (\d+) puandan az olmamak üzere") == [luy["yuksekLisansAlesEnAz"]], "2. okuma md. 5/1")
+    uz = re.search(r"(\d+)'ten düşük (\d+)'ten fazla", md.get(5, ""))
+    ok(bool(uz) and [int(x) for x in uz.groups()] == luy["uzmanlikMezunuSenatoAraligi"], "2. okuma md. 5/5")
+    # md. 16/1'de üç bent: (a) tezli YL, (b) tıp vb. on yarıyıllık lisans, (c) lisans derecesiyle
+    d16 = oku(16, r"ALES'ten başvurduğu programın puan türünde (\d+) puandan")
+    ok(len(d16) == 3 and d16[0] == luy["doktoraYuksekLisanslaAlesEnAz"] and d16[2] == luy["doktoraLisanslaAlesEnAz"], "2. okuma md. 16/1-a ve 1-c")
+    ok(oku(16, r"4 üzerinden en az (\d+) veya") == [luy["doktoraLisanslaGnoEnAz4luk"]], "2. okuma md. 16/1-c GNO")
+    ok(oku(25, r"sözel puan türünde en az (\d+) puandan") == [luy["sanattaYeterlikSozel"]["yuksekLisansla"], luy["sanattaYeterlikSozel"]["lisansla"]], "2. okuma md. 25/1")
+    ok(sorted(set(oku(5, r"%\s?(\d+)'den az") + oku(16, r"%\s?(\d+)'den az") + oku(25, r"%\s?(\d+)'den az"))) == sorted(set(luy["agirlikEnAzYuzde"].values())), "2. okuma ALES ağırlığı")
+    ok("RG-6/3/2026-33188" in md.get(16, "") and "öncelikli alanlarındaki doktora" in md.get(16, ""), "2. okuma md. 16/7")
 
 # 6. Öğretim elemanı değerlendirme ağırlıkları: her aşamada toplam 100
 oe = V["ogretimElemani"]

@@ -15,12 +15,16 @@ Belgeleri koordinatör oturumu 24.12.2026'da indirdi (adresler `data/raw/KAYNAKL
 
 Okunma tarihi: 24.12.2026. Özetler `scripts/validate_data.py` her çalıştığında dosyalarla karşılaştırılır.
 
+### Lisansüstü Eğitim ve Öğretim Yönetmeliği (25.12.2026'da eklendi)
+- `lisansustu_yonetmelik_konsolide.pdf` (https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.21510.pdf), 14 sayfa,
+  SHA-256 `d9c8873b…29cc`. Kullanıcı tarayıcısıyla indirdi; son değişiklik RG 6.3.2026/33188.
+- `parse_and_build.py` md. 5, 16 ve 25'i madde madde ayırıp eşikleri okur (`lisansustuYonetmelik`) ve kılavuz md. 1.7
+  değerleriyle karşılaştırır; tek fark derlemeyi durdurur. Sonuç: dokuz eşiğin hepsi aynı (`yonetmelikKarsilastirmasi: "tutarli"`).
+- `validate_data.py` aynı eşikleri pymupdf ile ikinci kez okur (derleme pdftotext kullanır).
+- Kılavuzda olmayan, yönetmelikten eklenenler: lisansla doktorada lisans not ortalaması 4 üzerinden en az 3 (md. 16/1-c),
+  doktora ve sanatta yeterlikte yabancı dil en az 55 (md. 16/5, 25/3), öncelikli alan doktora bağlantısı (md. 16/7).
+
 ### Eksik belge
-- **Lisansüstü Eğitim ve Öğretim Yönetmeliği, konsolide metin** (`lisansustu_yonetmelik_konsolide.pdf`, https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.21510.pdf).
-  Kullanıcıdan istendi. Gelene kadar yönetmeliğin md. 5, 16 ve 25 eşikleri yönetmelikten **okunmadı**.
-  Aynı eşikler ÖSYM kılavuzunun 1.7 maddesinde de yazıyor; `lisansustuKilavuz` bunları kılavuzdan okur ve
-  `yonetmelikKarsilastirmasi: "bekliyor"` taşır. Sitede "ÖSYM 2026-ALES kılavuzu md. 1.7'ye göre" kaynağıyla ve
-  "Senatolar daha yüksek puan isteyebilir; kesin şart için üniversitenin ilanına bak" notuyla yayımlanır (koordinatör kararı, 24.12.2026).
 - Öğretim elemanı yönetmeliğinin **konsolide metni bulunamadı**. Asıl metin + 2019 + 2026 değişiklikleri okundu.
   Asıl metinde md. 15 tek fıkralı, 2026 değişikliği (3) fıkrasını ekliyor: arada (2)'yi ekleyen bir değişiklik olmalı, elde değil.
   Başka değişiklik olup olmadığı **doğrulanamadı** (`ogretimElemani.eksikDegisiklik`).

@@ -44,7 +44,7 @@ export default function Ana() {
               </dl>
             </li>))}
         </ol>
-        <p className="mt-1 text-sm text-soluk">Kaynak: ÖSYM sınav takvimi (24 Aralık 2026&apos;da okundu).</p>
+        <p className="mt-1 text-sm text-soluk">Kaynak belge: ÖSYM sınav takvimi, yayım tarihi: — (24 Aralık 2026&apos;da okundu).</p>
       </section>
 
       <section aria-labelledby="sayi-b" className="mt-10">

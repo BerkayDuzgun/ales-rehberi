@@ -2,6 +2,7 @@ import { TabloKutusu } from "@/components/TabloKutusu";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { KadroHesap, type KadroVeri } from "@/components/KadroHesap";
+import { JsGerekli } from "@/components/JsGerekli";
 import { Kaynak } from "@/components/Kaynak";
 import { Kirinti } from "@/components/Kirinti";
 import { KAYNAK, OE } from "@/lib/ales";
@@ -29,6 +30,7 @@ export default function Sayfa() {
       <p className="ust">Hesaplayıcı</p>
       <h1 className="mt-2 mb-4 text-4xl font-semibold">Araştırma görevlisi ve öğretim görevlisi puanı</h1>
       <p className="mb-6 max-w-2xl text-lg text-soluk">Üniversitelerin Arş. Gör. ve Öğr. Gör. alımlarında adaylar iki kez puanlanır: önce sınava çağrılacakları belirlemek için, sonra kazananları belirlemek için. Oranlar yönetmelikte sabittir; puanlarını gir, iki puanı da gör.</p>
+      <JsGerekli arac="Kadro puanı hesaplayıcısı" />
       <KadroHesap veri={veri} />
       <h2 className="mt-10 mb-3 text-2xl font-semibold">Yönetmelikteki oranlar</h2>
       <TabloKutusu ad="Yönetmelikteki oranlar tablosu">
@@ -58,6 +60,7 @@ export default function Sayfa() {
         <li>{KAYNAK.yonetmelik}: RG 9.11.2018/30590, md. 6, 7, 10, 11, 12, 14, 15.</li>
         <li>Not dönüşümü: YÖK, <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/4lukSistem.pdf">4&apos;lük Sistemdeki Notların 100&apos;lük Sistemdeki Karşılıkları</DisBaglanti> ve <DisBaglanti href="https://oyp.yok.gov.tr/Documents/Anasayfa/5likSistem.pdf">5&apos;lik sistem tablosu</DisBaglanti> (PDF; değerler bu sitede yer almaz).</li>
         <li>Değişiklikler: RG 3.10.2019/30907 (md. 7), RG 6.3.2026/33188 (md. 15/3). Yönetmeliğin tam güncel (konsolide) metni bulunamadı; md. 15/2&apos;yi ekleyen değişiklik elimizde değil, başka değişiklik olup olmadığı doğrulanamadı.</li>
+        <li>{KAYNAK.luYonetmelik}, md. 16/7 (RG 6.3.2026/33188): öncelikli alanlardaki doktora öğrencisi seçimi Türk vatandaşları için bu sayfadaki yönetmeliğe göre yapılır.</li>
       </ul></Kaynak>
     </article>
   );

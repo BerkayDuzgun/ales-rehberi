@@ -52,7 +52,7 @@ export function LisansustuHesap({ veri }: { veri: LisansustuVeri }) {
       </fieldset>
 
       <p className="mt-5 text-sm text-soluk">Puanı ve ilandaki oranı (%) yaz. Oranı boş bıraktığın satır hesaba girmez; oranların toplamı 100 olmalı.</p>
-      <div className="mt-3 space-y-4">
+      <div className="mt-3 max-w-xl space-y-4">
         {SATIR.map(({ k, ad, acik }) => (
           <div key={k} className="grid grid-cols-[1fr_6.5rem] gap-x-3 gap-y-1">
             <label htmlFor={`${id}-${k}`} className="font-semibold">{ad}</label>

@@ -104,7 +104,7 @@
  ],
  "lisansustuKilavuz": {
   "kaynak": "2026-ALES Başvuru Kılavuzu md. 1.7",
-  "yonetmelikKarsilastirmasi": "bekliyor",
+  "yonetmelikKarsilastirmasi": "tutarli",
   "yuksekLisansVeDoktora": 55,
   "lisanslaDoktora": 80,
   "alesAgirligiEnAzYuzde": 50,
@@ -119,6 +119,48 @@
   "temelTipDoktora": {
    "tusTemelTip": 50,
    "alesSayisal": 55
+  }
+ },
+ "lisansustuYonetmelik": {
+  "dosya": "lisansustu_yonetmelik_konsolide.pdf",
+  "sha256": "d9c8873b08ce887fe4fc486e63bb9e8e1536a8b9c44213dd07239881cc4929cc",
+  "yuksekLisansAlesEnAz": 55,
+  "uzmanlikMezunuSenatoAraligi": [
+   55,
+   75
+  ],
+  "agirlikEnAzYuzde": {
+   "yuksekLisans": 50,
+   "doktora": 50,
+   "sanattaYeterlik": 50
+  },
+  "doktoraYuksekLisanslaAlesEnAz": 55,
+  "doktoraLisanslaGnoEnAz4luk": 3,
+  "doktoraLisanslaAlesEnAz": 80,
+  "doktoraYabanciDilEnAz": 55,
+  "temelTipDoktora": {
+   "tusTemelTip": 50,
+   "alesSayisal": 55
+  },
+  "sanattaYeterlikSozel": {
+   "yuksekLisansla": 55,
+   "lisansla": 80
+  },
+  "sanattaYeterlikLisanslaGnoEnAz4luk": 3,
+  "oncelikliAlanDoktora": true,
+  "degisiklikler": {
+   "5": [
+    "14/4/2020-31099",
+    "18/5/2021-31485"
+   ],
+   "15": [],
+   "16": [
+    "14/4/2020-31099",
+    "6/3/2026-33188"
+   ],
+   "25": [
+    "18/5/2021-31485"
+   ]
   }
  },
  "ogretimElemani": {

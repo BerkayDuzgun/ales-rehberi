@@ -11,11 +11,14 @@ export const OTURUM_2027 = ham.takvim2027.oturumlar as Record<string, Oturum>;
 export const AGIRLIK = ham.puanlama.agirliklar as Record<PuanTuru, { sayisal: number; sozel: number }>;
 export const OE = ham.ogretimElemani;
 export const LU = ham.lisansustuKilavuz;
+/** Lisansüstü Eğitim ve Öğretim Yönetmeliği (konsolide) md. 5, 16, 25: kılavuz md. 1.7 ile derlemede karşılaştırılır */
+export const LUY = ham.lisansustuYonetmelik;
 
 /** Kaynak adları (sayfalarda "Kaynak:" satırı) */
 export const KAYNAK = {
-  kilavuz: "ÖSYM 2026-ALES Başvuru Kılavuzu",
+  kilavuz: "ÖSYM 2026-ALES Başvuru Kılavuzu (yayım tarihi: —)",
   yonetmelik: "Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
   yonetmelikKisa: "Öğretim Elemanı Atama Yönetmeliği (RG 9.11.2018/30590; değişiklikler 3.10.2019/30907 ve 6.3.2026/33188)",
-  takvim: "ÖSYM Sınav Takvimi (osym.gov.tr, 24.12.2026'da okundu)",
+  luYonetmelik: "Lisansüstü Eğitim ve Öğretim Yönetmeliği (mevzuat.gov.tr konsolide metin, yayım tarihi: —; son değişiklik RG 6.3.2026/33188)",
+  takvim: "ÖSYM Sınav Takvimi (osym.gov.tr; yayım tarihi: —; 24.12.2026'da okundu)",
 } as const;
